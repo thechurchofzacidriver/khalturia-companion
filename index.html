@@ -1,0 +1,2755 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>همراه — سازِ رهبری و قانون‌محور (companion)</title>
+<style>
+  /* =========================================================================
+   *  EXACT USER PALETTE:
+   *    --burgundy : #290008  (Deep lacquer obsidian chassis)
+   *    --crimson  : #9f0028  (Imperial ruby active glow & primary accent)
+   *    --graphite : #515151  (Machined anodized hardware & subtle bezels)
+   *    --sage     : #adb495  (Antique sage-brass secondary accent & ایست)
+   *    --ivory    : #eaeaea  (Gallery alabaster crisp typography & knob caps)
+   * ========================================================================= */
+  :root {
+    --burgundy: #290008;
+    --burgundy-deep: #180005;
+    --burgundy-mid: #3a0410;
+    --burgundy-soft: #4d0816;
+    --crimson: #9f0028;
+    --crimson-bright: #d61844;
+    --crimson-glow: rgba(159, 0, 40, 0.48);
+    --crimson-dim: rgba(159, 0, 40, 0.22);
+    --graphite: #515151;
+    --graphite-dark: #2c2c2c;
+    --graphite-light: #6e6e6e;
+    --sage: #adb495;
+    --sage-bright: #cdd4b7;
+    --sage-dim: rgba(173, 180, 149, 0.16);
+    --ivory: #eaeaea;
+    --ivory-dim: rgba(234, 234, 234, 0.68);
+    --ivory-muted: rgba(234, 234, 234, 0.42);
+    --hairline: rgba(234, 234, 234, 0.11);
+    --hairline-strong: rgba(234, 234, 234, 0.22);
+
+    --radius: 14px;
+    --radius-sm: 9px;
+    --mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+    --sans: "Vazirmatn", "IRANSans", "Segoe UI", Tahoma, Arial, sans-serif;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body {
+    width: 100%;
+    height: 100%;
+    background: var(--burgundy-deep);
+    color: var(--ivory);
+    font-family: var(--sans);
+    -webkit-font-smoothing: antialiased;
+    overflow: hidden;
+  }
+
+  /* Subtle architectural grain & radial studio lighting */
+  body::before {
+    content: "";
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    background:
+      radial-gradient(ellipse 68% 58% at 50% 42%, rgba(159, 0, 40, 0.18) 0%, transparent 72%),
+      radial-gradient(ellipse 40% 45% at 15% 18%, rgba(173, 180, 149, 0.08) 0%, transparent 65%),
+      linear-gradient(180deg, #1d0006 0%, var(--burgundy) 48%, #160004 100%);
+    z-index: 0;
+  }
+
+  /* Full-bleed desktop zero-scroll chassis */
+  .console {
+    position: relative;
+    z-index: 1;
+    width: 100vw;
+    height: 100vh;
+    display: grid;
+    grid-template-rows: 54px minmax(0, 1fr) 172px;
+    gap: 10px;
+    padding: 10px 12px 12px;
+  }
+
+  /* =============== BAND 1: TOP COMMAND BAR =============== */
+  .topbar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    background: linear-gradient(180deg, rgba(81,81,81,0.22) 0%, rgba(41,0,8,0.82) 100%);
+    border: 1px solid var(--hairline-strong);
+    border-radius: 12px;
+    padding: 0 12px;
+    box-shadow: inset 0 1px 0 rgba(234,234,234,0.12), 0 8px 24px rgba(0,0,0,0.45);
+    min-width: 0;
+  }
+  .brand {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    flex-shrink: 0;
+  }
+  .brand-mark {
+    width: 34px;
+    height: 34px;
+    border-radius: 9px;
+    background: linear-gradient(145deg, var(--crimson-bright) 0%, var(--crimson) 55%, #5c0017 100%);
+    border: 1px solid rgba(234,234,234,0.28);
+    display: grid;
+    place-items: center;
+    color: var(--ivory);
+    font-weight: 800;
+    font-size: 16px;
+    box-shadow: 0 0 16px var(--crimson-glow), inset 0 1px 1px rgba(255,255,255,0.28);
+  }
+  .brand-title {
+    display: flex;
+    align-items: center;
+    gap: 7px;
+    font-size: 15px;
+    font-weight: 800;
+    letter-spacing: -0.01em;
+  }
+  .id-pill {
+    font-family: var(--mono);
+    font-size: 10px;
+    font-weight: 700;
+    color: var(--sage);
+    background: var(--sage-dim);
+    border: 1px solid rgba(173,180,149,0.35);
+    padding: 1px 6px;
+    border-radius: 999px;
+    letter-spacing: 0.04em;
+  }
+
+  .top-mid {
+    display: flex;
+    align-items: center;
+    gap: 7px;
+    min-width: 0;
+    overflow: hidden;
+  }
+  .hud-chip {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    height: 30px;
+    padding: 0 10px;
+    border-radius: 999px;
+    background: rgba(24,0,5,0.72);
+    border: 1px solid var(--hairline);
+    font-size: 11px;
+    color: var(--ivory-dim);
+    white-space: nowrap;
+    font-variant-numeric: tabular-nums;
+  }
+  .hud-chip strong { color: var(--ivory); font-weight: 700; }
+  .hud-chip.pending {
+    border-color: var(--sage);
+    background: rgba(173,180,149,0.16);
+    color: var(--sage-bright);
+    animation: pulseBorder 1.4s ease-in-out infinite;
+  }
+  @keyframes pulseBorder {
+    0%, 100% { box-shadow: 0 0 0 0 rgba(173,180,149,0.18); }
+    50% { box-shadow: 0 0 12px 1px rgba(173,180,149,0.38); }
+  }
+  .dot {
+    width: 7px; height: 7px; border-radius: 50%;
+    background: var(--graphite-light);
+    display: inline-block;
+    flex-shrink: 0;
+  }
+  .dot.live { background: var(--crimson-bright); box-shadow: 0 0 9px var(--crimson-bright); }
+  .dot.sage { background: var(--sage); box-shadow: 0 0 8px var(--sage); }
+
+  .top-actions {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    flex-shrink: 0;
+  }
+
+  /* Tactile Hardware Buttons */
+  .btn {
+    appearance: none;
+    height: 32px;
+    padding: 0 11px;
+    border-radius: 8px;
+    border: 1px solid var(--hairline-strong);
+    background: linear-gradient(180deg, rgba(81,81,81,0.34) 0%, rgba(44,44,44,0.52) 100%);
+    color: var(--ivory);
+    font-family: var(--sans);
+    font-size: 11.5px;
+    font-weight: 600;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 5px;
+    white-space: nowrap;
+    box-shadow: inset 0 1px 0 rgba(255,255,255,0.1), 0 2px 6px rgba(0,0,0,0.3);
+    transition: transform 0.07s ease, background 0.14s ease, border-color 0.14s ease, box-shadow 0.14s ease;
+  }
+  .btn:hover:not(:disabled) {
+    border-color: rgba(234,234,234,0.38);
+    background: linear-gradient(180deg, rgba(110,110,110,0.42) 0%, rgba(60,60,60,0.58) 100%);
+  }
+  .btn:active:not(:disabled) { transform: translateY(1px) scale(0.98); }
+  .btn:disabled { opacity: 0.35; cursor: not-allowed; }
+  .btn-xs { height: 26px; padding: 0 8px; font-size: 11px; border-radius: 7px; }
+
+  .btn-play {
+    background: linear-gradient(180deg, var(--ivory) 0%, #d2d2d2 100%);
+    color: var(--burgundy);
+    border-color: var(--ivory);
+    font-weight: 800;
+    min-width: 82px;
+    box-shadow: 0 0 16px rgba(234,234,234,0.18), inset 0 1px 0 #fff;
+  }
+  .btn-play:hover:not(:disabled) {
+    background: #fff;
+    border-color: #fff;
+    color: var(--burgundy);
+  }
+  .btn-play.playing {
+    background: linear-gradient(180deg, var(--crimson-bright) 0%, var(--crimson) 100%);
+    color: var(--ivory);
+    border-color: rgba(234,234,234,0.35);
+    box-shadow: 0 0 20px var(--crimson-glow), inset 0 1px 0 rgba(255,255,255,0.28);
+  }
+  .btn-panic {
+    background: linear-gradient(180deg, rgba(159,0,40,0.38) 0%, rgba(41,0,8,0.85) 100%);
+    border-color: rgba(214,24,68,0.6);
+    color: var(--ivory);
+  }
+  .btn-panic:hover:not(:disabled) {
+    background: var(--crimson);
+    border-color: var(--ivory);
+  }
+  .btn-sage {
+    border-color: rgba(173,180,149,0.45);
+    color: var(--sage-bright);
+  }
+  .btn-sage.active {
+    background: linear-gradient(180deg, var(--sage-bright) 0%, var(--sage) 100%);
+    color: var(--burgundy);
+    border-color: var(--sage-bright);
+    box-shadow: 0 0 14px rgba(173,180,149,0.38);
+  }
+  .btn-contract {
+    border-color: rgba(173,180,149,0.35);
+    color: var(--sage);
+    font-family: var(--mono);
+    font-size: 10px;
+    letter-spacing: 0.04em;
+  }
+  .file-btn { position: relative; overflow: hidden; }
+  .file-btn input[type="file"] { position: absolute; inset: 0; opacity: 0; cursor: pointer; }
+
+  /* =============== BAND 2: HERO CONDUCTING DECK =============== */
+  .deck {
+    display: grid;
+    grid-template-columns: minmax(0, 1.38fr) minmax(320px, 1fr);
+    gap: 10px;
+    min-height: 0;
+  }
+
+  /* --- CENTERPIECE: GIANT ONE-KNOB MONOLITHS --- */
+  .knob-stage {
+    position: relative;
+    border-radius: var(--radius);
+    border: 1px solid var(--hairline-strong);
+    background:
+      radial-gradient(circle at 50% 48%, rgba(81,81,81,0.22) 0%, rgba(24,0,5,0.92) 78%),
+      linear-gradient(180deg, rgba(58,4,16,0.65) 0%, rgba(24,0,5,0.94) 100%);
+    box-shadow: inset 0 1px 0 rgba(234,234,234,0.14), 0 14px 36px rgba(0,0,0,0.52);
+    display: flex;
+    flex-direction: column;
+    padding: 10px 14px 10px;
+    min-height: 0;
+    overflow: hidden;
+  }
+  /* Subtle corner screws for hardware authenticity */
+  .knob-stage::before, .knob-stage::after {
+    content: "";
+    position: absolute;
+    width: 7px; height: 7px;
+    border-radius: 50%;
+    background: radial-gradient(circle at 30% 30%, #7f7f7f, #222);
+    border: 1px solid rgba(0,0,0,0.6);
+    top: 9px;
+    pointer-events: none;
+  }
+  .knob-stage::before { left: 9px; }
+  .knob-stage::after { right: 9px; }
+
+  .stage-bar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    margin-bottom: 4px;
+    padding: 0 14px;
+  }
+  .stage-bar h2 {
+    font-size: 12px;
+    font-weight: 700;
+    color: var(--sage);
+    letter-spacing: 0.04em;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+  .stage-bar .sub-hint {
+    font-size: 10.5px;
+    color: var(--ivory-muted);
+  }
+
+  .knobs-grid {
+    flex: 1;
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 10px;
+    align-items: center;
+    justify-items: center;
+    min-height: 0;
+    padding: 2px 2px 4px;
+  }
+
+  /* ---- ONE-KNOB SCULPTURAL MODULE ---- */
+  .oneknob-module {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    width: 100%;
+    height: 100%;
+    padding: 8px 6px;
+    border-radius: 13px;
+    background: linear-gradient(180deg, rgba(255,255,255,0.03) 0%, rgba(0,0,0,0.22) 100%);
+    border: 1px solid rgba(234,234,234,0.07);
+    position: relative;
+    transition: border-color 0.2s ease, background 0.2s ease;
+    user-select: none;
+  }
+  .oneknob-module:hover {
+    border-color: rgba(234,234,234,0.18);
+    background: linear-gradient(180deg, rgba(255,255,255,0.05) 0%, rgba(0,0,0,0.28) 100%);
+  }
+  .oneknob-module.dragging {
+    border-color: var(--crimson-bright);
+    box-shadow: 0 0 24px rgba(159,0,40,0.28);
+  }
+  .oneknob-module.is-pending {
+    border-color: rgba(173,180,149,0.55);
+  }
+
+  .ok-header {
+    text-align: center;
+    margin-bottom: 4px;
+  }
+  .ok-title {
+    font-size: 13px;
+    font-weight: 800;
+    color: var(--ivory);
+    letter-spacing: 0.01em;
+    line-height: 1.2;
+  }
+  .ok-en {
+    font-family: var(--mono);
+    font-size: 9.5px;
+    color: var(--sage);
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    opacity: 0.85;
+  }
+
+  /* The Giant Interactive Dial Container */
+  .ok-dial-wrap {
+    position: relative;
+    width: clamp(128px, 13.8vw, 188px);
+    height: clamp(128px, 13.8vw, 188px);
+    cursor: ns-resize;
+    touch-action: none;
+    display: grid;
+    place-items: center;
+    margin: 4px 0;
+  }
+  .ok-svg {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    overflow: visible;
+    pointer-events: none;
+  }
+  .ok-bezel-shadow {
+    position: absolute;
+    width: 72%;
+    height: 72%;
+    border-radius: 50%;
+    background: #0a0002;
+    box-shadow:
+      0 14px 28px rgba(0,0,0,0.78),
+      0 4px 10px rgba(0,0,0,0.65),
+      0 0 0 1px rgba(234,234,234,0.08);
+    pointer-events: none;
+  }
+  .ok-cap {
+    position: relative;
+    width: 68%;
+    height: 68%;
+    border-radius: 50%;
+    /* Machined anodized aluminum / ceramic dome */
+    background:
+      conic-gradient(from 0deg,
+        rgba(255,255,255,0.09) 0deg,
+        rgba(0,0,0,0.28) 45deg,
+        rgba(255,255,255,0.12) 110deg,
+        rgba(0,0,0,0.34) 180deg,
+        rgba(255,255,255,0.11) 245deg,
+        rgba(0,0,0,0.3) 315deg,
+        rgba(255,255,255,0.09) 360deg
+      ),
+      radial-gradient(circle at 32% 28%, #6d6d6d 0%, #3d3d3d 48%, #222222 100%);
+    border: 2px solid rgba(234,234,234,0.22);
+    box-shadow:
+      inset 0 2px 3px rgba(255,255,255,0.28),
+      inset 0 -8px 16px rgba(0,0,0,0.65),
+      0 0 0 4px rgba(24,0,5,0.85);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transform: rotate(0deg);
+    will-change: transform;
+  }
+  /* Alabaster luxury cap variant for Mutation knob */
+  .oneknob-module[data-accent="ivory"] .ok-cap {
+    background:
+      conic-gradient(from 25deg,
+        rgba(255,255,255,0.45) 0deg,
+        rgba(173,180,149,0.22) 70deg,
+        rgba(255,255,255,0.5) 140deg,
+        rgba(81,81,81,0.18) 220deg,
+        rgba(255,255,255,0.42) 300deg,
+        rgba(255,255,255,0.45) 360deg
+      ),
+      radial-gradient(circle at 34% 26%, #ffffff 0%, #e4e4e4 52%, #b6b8ae 100%);
+    border-color: rgba(41,0,8,0.45);
+    box-shadow:
+      inset 0 2px 4px rgba(255,255,255,0.9),
+      inset 0 -7px 14px rgba(41,0,8,0.28),
+      0 0 0 4px rgba(24,0,5,0.85);
+  }
+  /* Crimson lacquer cap variant for Tension knob */
+  .oneknob-module[data-accent="crimson"] .ok-cap {
+    background:
+      conic-gradient(from 10deg,
+        rgba(255,255,255,0.16) 0deg,
+        rgba(24,0,5,0.42) 65deg,
+        rgba(255,255,255,0.14) 130deg,
+        rgba(24,0,5,0.46) 210deg,
+        rgba(255,255,255,0.16) 360deg
+      ),
+      radial-gradient(circle at 32% 28%, #c91440 0%, var(--crimson) 48%, #470011 100%);
+    border-color: rgba(234,234,234,0.26);
+  }
+  /* Sage alloy cap variant for Density knob */
+  .oneknob-module[data-accent="sage"] .ok-cap {
+    background:
+      conic-gradient(from 15deg,
+        rgba(255,255,255,0.24) 0deg,
+        rgba(41,0,8,0.2) 70deg,
+        rgba(255,255,255,0.22) 150deg,
+        rgba(41,0,8,0.25) 250deg,
+        rgba(255,255,255,0.24) 360deg
+      ),
+      radial-gradient(circle at 34% 26%, #d5dcc1 0%, var(--sage) 52%, #6c725b 100%);
+    border-color: rgba(234,234,234,0.34);
+  }
+
+  /* Engraved recessed core + physical pointer notch */
+  .ok-cap::before {
+    content: "";
+    width: 62%;
+    height: 62%;
+    border-radius: 50%;
+    border: 1px solid rgba(255,255,255,0.12);
+    background: radial-gradient(circle at 50% 45%, rgba(0,0,0,0.06), rgba(0,0,0,0.24));
+    pointer-events: none;
+  }
+  .ok-needle {
+    position: absolute;
+    top: 7%;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 5px;
+    height: 28%;
+    border-radius: 99px;
+    background: var(--ivory);
+    box-shadow: 0 0 8px rgba(234,234,234,0.85), 0 1px 2px rgba(0,0,0,0.65);
+    pointer-events: none;
+  }
+  .oneknob-module[data-accent="ivory"] .ok-needle,
+  .oneknob-module[data-accent="sage"] .ok-needle {
+    background: var(--crimson);
+    box-shadow: 0 0 8px var(--crimson-glow);
+  }
+
+  /* Center readout pill floating nicely beneath the dial */
+  .ok-readout {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 2px;
+    margin-top: 2px;
+  }
+  .ok-val {
+    font-family: var(--mono);
+    font-size: 21px;
+    font-weight: 800;
+    color: var(--ivory);
+    font-variant-numeric: tabular-nums;
+    line-height: 1.05;
+    text-shadow: 0 0 14px rgba(234,234,234,0.18);
+  }
+  .oneknob-module.is-pending .ok-val { color: var(--sage-bright); }
+  .ok-sub {
+    font-size: 10.5px;
+    color: var(--ivory-dim);
+    text-align: center;
+    min-height: 16px;
+  }
+  .ok-badge-pending {
+    position: absolute;
+    top: 8px;
+    left: 8px;
+    font-size: 9px;
+    font-weight: 700;
+    color: var(--burgundy);
+    background: var(--sage);
+    padding: 1px 6px;
+    border-radius: 999px;
+    opacity: 0;
+    transition: opacity 0.15s ease;
+  }
+  .oneknob-module.is-pending .ok-badge-pending { opacity: 1; }
+
+  /* --- OBSERVATORY: LIVE NOTE PATH + LOCKED STRIP + 5 VOICES --- */
+  .observatory {
+    border-radius: var(--radius);
+    border: 1px solid var(--hairline-strong);
+    background: linear-gradient(180deg, rgba(41,0,8,0.88) 0%, rgba(18,0,4,0.96) 100%);
+    box-shadow: inset 0 1px 0 rgba(234,234,234,0.1), 0 14px 36px rgba(0,0,0,0.52);
+    padding: 10px 12px;
+    display: grid;
+    grid-template-rows: auto minmax(0, 1fr) 46px 40px;
+    gap: 8px;
+    min-height: 0;
+  }
+  .obs-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+  }
+  .obs-head h2 {
+    font-size: 12px;
+    font-weight: 700;
+    color: var(--ivory);
+  }
+  .obs-legend {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 10px;
+    color: var(--ivory-dim);
+  }
+  .obs-legend span { display: inline-flex; align-items: center; gap: 4px; }
+  .sw { width: 8px; height: 3px; border-radius: 2px; display: inline-block; }
+
+  .canvas-box {
+    position: relative;
+    width: 100%;
+    height: 100%;
+    min-height: 120px;
+    border-radius: 10px;
+    overflow: hidden;
+    border: 1px solid var(--hairline);
+    background:
+      radial-gradient(ellipse at 32% 50%, rgba(159,0,40,0.16) 0%, transparent 65%),
+      #140004;
+  }
+  #liveCanvas { width: 100%; height: 100%; display: block; }
+
+  .locked-strip {
+    display: grid;
+    grid-template-columns: 1fr auto;
+    gap: 8px;
+    align-items: center;
+    background: rgba(81,81,81,0.14);
+    border: 1px solid var(--hairline);
+    border-radius: 8px;
+    padding: 4px 8px;
+    min-height: 0;
+  }
+  .locked-strip.is-locked {
+    border-color: var(--sage);
+    background: rgba(173,180,149,0.12);
+  }
+  .locked-canvas-wrap { height: 34px; width: 100%; position: relative; }
+  #lockedCanvas { width: 100%; height: 100%; display: block; }
+  .locked-meta {
+    font-size: 10px;
+    color: var(--ivory-dim);
+    text-align: left;
+    white-space: nowrap;
+  }
+  .locked-meta strong { display: block; color: var(--ivory); font-size: 10.5px; }
+
+  .voice-strip {
+    display: grid;
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+    gap: 6px;
+  }
+  .voice-pill {
+    border-radius: 8px;
+    border: 1px solid var(--hairline);
+    background: rgba(24,0,5,0.72);
+    padding: 4px 7px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    min-width: 0;
+    transition: border-color 0.08s, background 0.08s;
+  }
+  .voice-pill.active {
+    border-color: var(--crimson-bright);
+    background: var(--crimson-dim);
+    box-shadow: inset 0 0 12px rgba(159,0,40,0.35);
+  }
+  .voice-pill.ist {
+    border-color: var(--sage);
+    background: var(--sage-dim);
+  }
+  .voice-pill .vtop {
+    display: flex;
+    justify-content: space-between;
+    font-family: var(--mono);
+    font-size: 9px;
+    color: var(--ivory-muted);
+  }
+  .voice-pill .vnote {
+    font-size: 10.5px;
+    font-weight: 700;
+    color: var(--ivory);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  /* =============== BAND 3: BOTTOM PERFORMANCE RACK =============== */
+  .rack {
+    display: grid;
+    grid-template-columns: 1.08fr 1.28fr 0.92fr 0.98fr;
+    gap: 10px;
+    min-height: 0;
+  }
+  .bay {
+    border-radius: var(--radius);
+    border: 1px solid var(--hairline-strong);
+    background: linear-gradient(180deg, rgba(81,81,81,0.16) 0%, rgba(28,0,6,0.92) 100%);
+    box-shadow: inset 0 1px 0 rgba(234,234,234,0.09);
+    padding: 8px 11px;
+    display: flex;
+    flex-direction: column;
+    gap: 7px;
+    min-width: 0;
+    overflow: hidden;
+  }
+  .bay-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 6px;
+    border-bottom: 1px solid var(--hairline);
+    padding-bottom: 4px;
+  }
+  .bay-head h3 {
+    font-size: 11px;
+    font-weight: 800;
+    color: var(--sage);
+    letter-spacing: 0.02em;
+  }
+  .bay-head span {
+    font-size: 9.5px;
+    color: var(--ivory-muted);
+    font-family: var(--mono);
+  }
+
+  .seg-4 {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 3px;
+    background: rgba(18,0,4,0.8);
+    padding: 3px;
+    border-radius: 8px;
+    border: 1px solid var(--hairline);
+  }
+  .seg-4 button {
+    border: none;
+    background: transparent;
+    color: var(--ivory-dim);
+    font-family: var(--sans);
+    font-size: 11px;
+    font-weight: 700;
+    padding: 4px 2px;
+    border-radius: 6px;
+    cursor: pointer;
+    transition: all 0.12s;
+  }
+  .seg-4 button.active {
+    background: var(--crimson);
+    color: var(--ivory);
+    box-shadow: 0 0 10px var(--crimson-glow);
+  }
+
+  .btn-row-4 {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 4px;
+  }
+  .btn-row-4 .btn {
+    padding: 0 4px;
+    font-size: 10.5px;
+    height: 29px;
+  }
+
+  .field-row {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+  }
+  .field-grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; }
+  .field-grid-3 { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 6px; }
+
+  .ctrl {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+    min-width: 0;
+  }
+  .ctrl-top {
+    display: flex;
+    justify-content: space-between;
+    font-size: 10px;
+    color: var(--ivory-dim);
+    white-space: nowrap;
+  }
+  .ctrl-top b { font-family: var(--mono); color: var(--ivory); font-weight: 700; }
+
+  select, input[type="number"] {
+    width: 100%;
+    height: 26px;
+    background: rgba(18,0,4,0.88);
+    color: var(--ivory);
+    border: 1px solid var(--hairline-strong);
+    border-radius: 6px;
+    padding: 0 6px;
+    font-family: var(--sans);
+    font-size: 11px;
+  }
+  select:focus, input[type="number"]:focus {
+    outline: none;
+    border-color: var(--sage);
+  }
+  input[type="range"].slim {
+    width: 100%;
+    height: 4px;
+    accent-color: var(--crimson-bright);
+    cursor: pointer;
+    background: rgba(234,234,234,0.14);
+    border-radius: 99px;
+  }
+  input[type="range"].slim.sage { accent-color: var(--sage); }
+
+  .toggle-pills {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 4px;
+  }
+  .tg {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 4px;
+    height: 25px;
+    border-radius: 6px;
+    border: 1px solid var(--hairline);
+    background: rgba(18,0,4,0.75);
+    font-size: 10px;
+    color: var(--ivory-dim);
+    cursor: pointer;
+    user-select: none;
+  }
+  .tg input { display: none; }
+  .tg:has(input:checked) {
+    border-color: var(--sage);
+    background: var(--sage-dim);
+    color: var(--sage-bright);
+    font-weight: 700;
+  }
+
+  .degree-strip {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 4px;
+    overflow: hidden;
+  }
+  .deg-pill {
+    flex: 1 0 42px;
+    background: rgba(18,0,4,0.72);
+    border: 1px solid var(--hairline);
+    border-radius: 6px;
+    padding: 2px 4px;
+    text-align: center;
+    line-height: 1.15;
+  }
+  .deg-pill.ist { border-color: var(--sage); background: var(--sage-dim); }
+  .deg-pill.shahed { border-color: rgba(234,234,234,0.45); background: rgba(234,234,234,0.1); }
+  .deg-pill.unstable { border-color: rgba(159,0,40,0.65); background: var(--crimson-dim); }
+  .deg-pill b { display: block; font-size: 9.5px; color: var(--ivory); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .deg-pill span { font-family: var(--mono); font-size: 8.5px; color: var(--ivory-dim); }
+
+  /* =============== MODALS (CORE CONTRACT & TESTS) =============== */
+  .modal-backdrop {
+    position: fixed;
+    inset: 0;
+    background: rgba(12, 0, 3, 0.78);
+    backdrop-filter: blur(8px);
+    z-index: 60;
+    display: none;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+  }
+  .modal-backdrop.open { display: flex; }
+  .modal {
+    width: min(760px, 100%);
+    max-height: 86vh;
+    overflow-y: auto;
+    border-radius: 16px;
+    border: 1px solid var(--hairline-strong);
+    background: linear-gradient(180deg, #32020c 0%, #190005 100%);
+    box-shadow: 0 24px 64px rgba(0,0,0,0.72);
+    padding: 18px 20px;
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+  }
+  .modal-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    border-bottom: 1px solid var(--hairline);
+    padding-bottom: 10px;
+  }
+  .modal-head h2 { font-size: 15px; color: var(--sage-bright); }
+  .contract-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 10px;
+  }
+  .contract-card {
+    background: rgba(18,0,4,0.78);
+    border: 1px solid var(--hairline);
+    border-radius: 10px;
+    padding: 11px 12px;
+    font-size: 12px;
+    color: var(--ivory-dim);
+  }
+  .contract-card b { display: block; color: var(--ivory); margin-bottom: 3px; }
+  .test-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 10px;
+  }
+  .test-card {
+    background: rgba(18,0,4,0.82);
+    border: 1px solid var(--hairline-strong);
+    border-radius: 11px;
+    padding: 12px;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    font-size: 12px;
+  }
+  .test-card.pass { border-color: var(--sage); background: rgba(173,180,149,0.1); }
+  .test-card.fail { border-color: var(--crimson-bright); background: var(--crimson-dim); }
+  .badge {
+    font-family: var(--mono);
+    font-size: 10px;
+    font-weight: 800;
+    padding: 2px 7px;
+    border-radius: 999px;
+  }
+  .badge.idle { background: rgba(81,81,81,0.45); color: var(--ivory-dim); }
+  .badge.pass { background: var(--sage); color: var(--burgundy); }
+  .badge.fail { background: var(--crimson-bright); color: var(--ivory); }
+
+  .toast {
+    position: fixed;
+    top: 66px;
+    left: 50%;
+    transform: translateX(-50%) translateY(-10px);
+    background: var(--ivory);
+    color: var(--burgundy);
+    font-weight: 700;
+    font-size: 12px;
+    padding: 7px 16px;
+    border-radius: 999px;
+    box-shadow: 0 12px 30px rgba(0,0,0,0.55);
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.18s ease, transform 0.18s ease;
+    z-index: 120;
+  }
+  .toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+
+  .mono { font-family: var(--mono); }
+
+  /* Responsive fallback for smaller tablets/mobile */
+  @media (max-width: 1140px) {
+    html, body { overflow-y: auto; height: auto; }
+    .console {
+      height: auto;
+      min-height: 100vh;
+      grid-template-rows: auto auto auto;
+    }
+    .deck { grid-template-columns: 1fr; }
+    .knobs-grid { grid-template-columns: repeat(2, 1fr); }
+    .rack { grid-template-columns: repeat(2, 1fr); }
+    .top-mid { display: none; }
+    .canvas-box { min-height: 220px; }
+  }
+  @media (max-width: 640px) {
+    .rack { grid-template-columns: 1fr; }
+    .contract-grid, .test-grid { grid-template-columns: 1fr; }
+  }
+</style>
+<link rel="manifest" href="manifest.json">
+<meta name="theme-color" content="#8fb996">
+<script src="khalturia-core.js"></script>
+</head>
+<body>
+
+<div class="console">
+
+  <!-- ============ BAND 1: TOP COMMAND BAR ============ -->
+  <header class="topbar">
+    <div class="brand">
+      <div class="brand-mark">هـ</div>
+      <div>
+        <div class="brand-title">همراه <span class="id-pill">companion</span></div>
+      </div>
+      <button id="btnOpenContract" class="btn btn-xs btn-contract" type="button">CORE CONTRACT</button>
+      <button id="btnOpenTests" class="btn btn-xs btn-sage" type="button"><span id="dotTestGlobal" class="dot"></span> آزمون‌ها</button>
+    </div>
+
+    <div class="top-mid">
+      <span class="hud-chip"><span id="dotPlay" class="dot"></span> <strong id="lblStatus">متوقف</strong></span>
+      <span class="hud-chip">میزان <strong id="lblBar" class="mono">0</strong> · پیش‌رو <strong id="lblLookaheadBar" class="mono">—</strong></span>
+      <span class="hud-chip">جمله <strong id="lblPhrase" class="mono">1/4</strong></span>
+      <span class="hud-chip">صدا <strong id="lblActiveNotes" class="mono">0</strong>/5</span>
+      <span class="hud-chip">قانون <strong id="lblLastRule">—</strong></span>
+      <span class="hud-chip pending" id="chipPending" style="display:none;"><span class="dot sage"></span> اثر از میزان بعد</span>
+    </div>
+
+    <div class="top-actions">
+      <button id="btnPlay" class="btn btn-play" type="button">▶ پخش</button>
+      <button id="btnStop" class="btn" type="button">■ توقف</button>
+      <button id="btnPanic" class="btn btn-panic" type="button">! پانیک</button>
+    </div>
+  </header>
+
+  <!-- ============ BAND 2: HERO CONDUCTING DECK ============ -->
+  <main class="deck">
+
+    <!-- CENTERPIECE: GIANT ONE-KNOB MONOLITHS -->
+    <section class="knob-stage">
+      <div class="stage-bar">
+        <h2>واحدِ رهبری — ONE KNOB MACROS</h2>
+        <span class="sub-hint">بکشید (عمودی/افقی) · اسکرول موس · دبل‌کلیک برای ریست · تغییر از میزان بعد اعمال می‌شود</span>
+      </div>
+
+      <div class="knobs-grid">
+
+        <!-- KNOB 1: ENERGY -->
+        <div class="oneknob-module" id="modEnergy" data-accent="crimson">
+          <span class="ok-badge-pending">میزان بعد</span>
+          <div class="ok-header">
+            <div class="ok-title">انرژی</div>
+            <div class="ok-en">ENERGY</div>
+          </div>
+          <div class="ok-dial-wrap" id="dialEnergy" data-knob="energy" tabindex="0" aria-label="Energy knob">
+            <svg class="ok-svg" viewBox="0 0 200 200" id="svgEnergy"></svg>
+            <div class="ok-bezel-shadow"></div>
+            <div class="ok-cap" id="capEnergy"><div class="ok-needle"></div></div>
+          </div>
+          <div class="ok-readout">
+            <div class="ok-val" id="valEnergy">65%</div>
+            <div class="ok-sub" id="subEnergy">شدت · مقسوم‌علیه 3x</div>
+          </div>
+        </div>
+
+        <!-- KNOB 2: DENSITY -->
+        <div class="oneknob-module" id="modDensity" data-accent="sage">
+          <span class="ok-badge-pending">میزان بعد</span>
+          <div class="ok-header">
+            <div class="ok-title">تراکم</div>
+            <div class="ok-en">DENSITY</div>
+          </div>
+          <div class="ok-dial-wrap" id="dialDensity" data-knob="density" tabindex="0" aria-label="Density knob">
+            <svg class="ok-svg" viewBox="0 0 200 200" id="svgDensity"></svg>
+            <div class="ok-bezel-shadow"></div>
+            <div class="ok-cap" id="capDensity"><div class="ok-needle"></div></div>
+          </div>
+          <div class="ok-readout">
+            <div class="ok-val" id="valDensity">60%</div>
+            <div class="ok-sub">احتمال نت در هر گام</div>
+          </div>
+        </div>
+
+        <!-- KNOB 3: TENSION -->
+        <div class="oneknob-module" id="modTension" data-accent="crimson">
+          <span class="ok-badge-pending">میزان بعد</span>
+          <div class="ok-header">
+            <div class="ok-title">تنش</div>
+            <div class="ok-en">TENSION</div>
+          </div>
+          <div class="ok-dial-wrap" id="dialTension" data-knob="tension" tabindex="0" aria-label="Tension knob">
+            <svg class="ok-svg" viewBox="0 0 200 200" id="svgTension"></svg>
+            <div class="ok-bezel-shadow"></div>
+            <div class="ok-cap" id="capTension"><div class="ok-needle"></div></div>
+          </div>
+          <div class="ok-readout">
+            <div class="ok-val" id="valTension">35%</div>
+            <div class="ok-sub">وزن درجه‌های ناپایدار</div>
+          </div>
+        </div>
+
+        <!-- KNOB 4: REPETITION <-> MUTATION -->
+        <div class="oneknob-module" id="modRepMut" data-accent="ivory">
+          <div class="ok-header">
+            <div class="ok-title">تکرار ↔ جهش</div>
+            <div class="ok-en">MUTATION</div>
+          </div>
+          <div class="ok-dial-wrap" id="dialRepMut" data-knob="repMut" tabindex="0" aria-label="Repetition Mutation knob">
+            <svg class="ok-svg" viewBox="0 0 200 200" id="svgRepMut"></svg>
+            <div class="ok-bezel-shadow"></div>
+            <div class="ok-cap" id="capRepMut"><div class="ok-needle"></div></div>
+          </div>
+          <div class="ok-readout">
+            <div class="ok-val" id="valRepMut">30%</div>
+            <div class="ok-sub" id="subRepMut">تکرار پایدار با تغییر نرم</div>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- LIVE OBSERVATORY (NON-EDITABLE PATH) -->
+    <section class="observatory">
+      <div class="obs-head">
+        <h2>مسیر زنده‌ی نت‌ها <span style="font-size:10px;color:var(--ivory-muted);font-weight:400;">(غیرقابل ویرایش)</span></h2>
+        <div class="obs-legend">
+          <span><i class="sw" style="background:var(--sage)"></i> ایست</span>
+          <span><i class="sw" style="background:var(--ivory)"></i> شاهد</span>
+          <span><i class="sw" style="background:var(--crimson-bright)"></i> ناپایدار</span>
+        </div>
+      </div>
+
+      <div class="canvas-box">
+        <canvas id="liveCanvas"></canvas>
+      </div>
+
+      <div class="locked-strip" id="lockedRow">
+        <div class="locked-canvas-wrap">
+          <canvas id="lockedCanvas"></canvas>
+        </div>
+        <div class="locked-meta">
+          <strong id="lblLockTitle">عبارت آزاد</strong>
+          <span id="lblLockSub" class="mono">seed: 48271 · 0 mut</span>
+        </div>
+      </div>
+
+      <div class="voice-strip" id="voiceStrip"></div>
+    </section>
+
+  </main>
+
+  <!-- ============ BAND 3: BOTTOM PERFORMANCE RACK ============ -->
+  <footer class="rack">
+
+    <!-- BAY 1: CONTOUR & PHRASE CONDUCTING -->
+    <section class="bay">
+      <div class="bay-head">
+        <h3>کانتور و عبارت</h3>
+        <span id="lblContourTag">WAVE</span>
+      </div>
+
+      <div class="seg-4" id="segContour">
+        <button type="button" data-contour="up">بالا</button>
+        <button type="button" data-contour="down">پایین</button>
+        <button type="button" data-contour="wave" class="active">موج</button>
+        <button type="button" data-contour="free">آزاد</button>
+      </div>
+
+      <div class="btn-row-4">
+        <button id="btnLock" class="btn btn-sage" type="button">🔓 Lock</button>
+        <button id="btnMutate" class="btn" type="button">⚡ Mutate</button>
+        <button id="btnEvolve" class="btn btn-sage" type="button">↻ Evolve</button>
+        <button id="btnUndo" class="btn" type="button" disabled>↶ <span id="lblUndoCount">0</span></button>
+      </div>
+
+      <div class="field-grid-2">
+        <div class="ctrl">
+          <div class="ctrl-top"><span>Seed (PRNG)</span></div>
+          <div class="field-row">
+            <input id="inpSeed" type="number" class="mono" value="48271" min="1" max="2147483647">
+            <button id="btnRandSeed" class="btn btn-xs" type="button" title="Seed تصادفی">🎲</button>
+          </div>
+        </div>
+        <div class="ctrl">
+          <div class="ctrl-top"><span>تمپو BPM</span><b id="valBpm">96</b></div>
+          <input id="rngBpm" class="slim sage" type="range" min="40" max="180" value="96" style="margin-top:8px;">
+        </div>
+      </div>
+    </section>
+
+    <!-- BAY 2: MUSICAL & STRUCTURAL RULES -->
+    <section class="bay">
+      <div class="bay-head">
+        <h3>قانون‌های موسیقایی</h3>
+        <span>RULES</span>
+      </div>
+
+      <div class="field-grid-3">
+        <div class="ctrl">
+          <div class="ctrl-top"><span>میزان</span></div>
+          <select id="selMeter">
+            <option value="2/4">2/4</option>
+            <option value="3/4">3/4</option>
+            <option value="4/4" selected>4/4</option>
+            <option value="5/4">5/4</option>
+            <option value="5/8">5/8</option>
+            <option value="6/8">6/8</option>
+            <option value="7/8">7/8</option>
+          </select>
+        </div>
+        <div class="ctrl">
+          <div class="ctrl-top"><span>طول جمله</span></div>
+          <select id="selPhraseLen">
+            <option value="1">1 میزان</option>
+            <option value="2">2 میزان</option>
+            <option value="4" selected>4 میزان</option>
+            <option value="8">8 میزان</option>
+          </select>
+        </div>
+        <div class="ctrl">
+          <div class="ctrl-top"><span>چندصدایی</span><b id="valPoly">3</b></div>
+          <input id="rngPoly" class="slim sage" type="range" min="1" max="5" value="3" style="margin-top:7px;">
+        </div>
+      </div>
+
+      <div class="field-grid-3">
+        <div class="ctrl">
+          <div class="ctrl-top"><span>کف</span><b id="valRangeLow">C3</b></div>
+          <input id="rngRangeLow" class="slim" type="range" min="36" max="72" value="48">
+        </div>
+        <div class="ctrl">
+          <div class="ctrl-top"><span>سقف</span><b id="valRangeHigh">G5</b></div>
+          <input id="rngRangeHigh" class="slim" type="range" min="48" max="96" value="79">
+        </div>
+        <div class="ctrl">
+          <div class="ctrl-top"><span>سقف پرش</span><b id="valLeapLimit">4</b></div>
+          <input id="rngLeapLimit" class="slim sage" type="range" min="1" max="7" value="4">
+        </div>
+      </div>
+
+      <div class="toggle-pills">
+        <label class="tg"><input id="chkReturnIst" type="checkbox" checked>بازگشت ایست</label>
+        <label class="tg"><input id="chkCompensate" type="checkbox" checked>جبران پرش</label>
+        <label class="tg"><input id="chkSilence" type="checkbox" checked>سکوت (<span id="valSilenceWeight">25</span>%)</label>
+      </div>
+      <input id="rngSilenceWeight" class="slim" type="range" min="0" max="80" value="25" title="وزن سکوت ساختاری">
+    </section>
+
+    <!-- BAY 3: TUNING / DASTGAH -->
+    <section class="bay">
+      <div class="bay-head">
+        <h3>دستگاه و کوک</h3>
+        <div style="display:flex;gap:4px;">
+          <label class="btn btn-xs file-btn" title="بارگذاری JSON کوک تک‌نواز">
+            ↑ JSON
+            <input id="fileTuning" type="file" accept=".json,application/json">
+          </label>
+          <button id="btnExportTuning" class="btn btn-xs" type="button" title="ذخیره JSON کوک">↓</button>
+        </div>
+      </div>
+
+      <select id="selScale"></select>
+      <div class="degree-strip" id="degreeStrip"></div>
+    </section>
+
+    <!-- BAY 4: 5-VOICE SYNTH & MIDI / MPE OUT -->
+    <section class="bay">
+      <div class="bay-head">
+        <h3>خروجی ۵صدا و MIDI</h3>
+        <span id="valMidiStatus">آماده</span>
+      </div>
+
+      <div class="field-grid-2">
+        <div class="ctrl">
+          <div class="ctrl-top"><span>تم داخلی</span></div>
+          <select id="selTimbre">
+            <option value="pluck" selected>مضرابی</option>
+            <option value="bowed">زه‌نواز</option>
+            <option value="warm">گرم / نی</option>
+          </select>
+        </div>
+        <div class="ctrl">
+          <div class="ctrl-top"><span>ولوم</span><b id="valVol">75%</b></div>
+          <input id="rngVol" class="slim sage" type="range" min="0" max="100" value="75" style="margin-top:8px;">
+        </div>
+      </div>
+
+      <div class="field-row">
+        <select id="selMidiOut"><option value="">بدون خروجی MIDI</option></select>
+        <button id="btnMidiRefresh" class="btn btn-xs" type="button">↻</button>
+        <label class="tg" style="padding:0 7px;flex-shrink:0;"><input id="chkInternalAudio" type="checkbox" checked>داخلی</label>
+      </div>
+
+      <div class="field-grid-2">
+        <select id="selMicroMode">
+          <option value="mpe" selected>MPE (ch 2..6)</option>
+          <option value="perchannel">PB به‌ازای کانال</option>
+          <option value="standard">12-TET</option>
+        </select>
+        <select id="selBendRange">
+          <option value="2">PB ±2</option>
+          <option value="12">PB ±12</option>
+          <option value="48" selected>PB ±48 (MPE)</option>
+        </select>
+      </div>
+    </section>
+
+  </footer>
+</div>
+
+<!-- MODAL: CORE CONTRACT -->
+<div class="modal-backdrop" id="modalContract">
+  <div class="modal">
+    <div class="modal-head">
+      <h2>CORE CONTRACT — قرارداد هسته‌ی companion</h2>
+      <button class="btn btn-xs" type="button" data-close="modalContract">بستن ✕</button>
+    </div>
+    <div class="contract-grid">
+      <div class="contract-card">
+        <b>۱. نقش و مرز تعامل</b>
+        کاربر فقط قانون، دستگاه، ماکروها و رهبری جمله را تعیین می‌کند. هیچ ویرایشگر یا پیانورولی وجود ندارد.
+      </div>
+      <div class="contract-card">
+        <b>۲. بازتولید قطعی (Mulberry32 PRNG)</b>
+        تولید با Seed عددی. ترکیب یکسانِ seed، قانون، دستگاه و ماکرو دقیقاً خروجی یکسان می‌دهد.
+      </div>
+      <div class="contract-card">
+        <b>۳. پیش‌تولید یک میزان جلوتر</b>
+        میزان بعد همیشه در بافر lookahead آماده است؛ هر تغییر ماکرو یا قانون فقط از ابتدای میزان بعدی اعمال می‌شود (نشانگر خط‌چین روی ناب‌ها).
+      </div>
+      <div class="contract-card">
+        <b>۴. خروجی ۵صدا و Note Off تضمینی</b>
+        موتور داخلی ۵صدا + MIDI Out با MPE (کانال 2..6) یا Pitch Bend به‌ازای کانال و ارسال قطعی Note Off در Stop، Panic و رویدادهای pagehide / beforeunload.
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- MODAL: AUTOMATED TESTS -->
+<div class="modal-backdrop" id="modalTests">
+  <div class="modal">
+    <div class="modal-head">
+      <h2>آزمون خودکار قرارداد (Determinism & 1000-Bar Safety)</h2>
+      <div style="display:flex;gap:8px;">
+        <button id="btnRunTests" class="btn btn-play" type="button">▶ اجرای هر دو آزمون</button>
+        <button class="btn btn-xs" type="button" data-close="modalTests">بستن ✕</button>
+      </div>
+    </div>
+    <div class="test-grid">
+      <div class="test-card" id="cardTestDet">
+        <div style="display:flex;justify-content:space-between;align-items:center;">
+          <b>آزمون ۱: Seed و قانون یکسان ⇒ خروجی یکسان</b>
+          <span class="badge idle" id="badgeTestDet">اجرا نشده</span>
+        </div>
+        <div id="msgTestDet" style="color:var(--ivory-dim);">تولید دوگانه ۱۶ میزان متوالی و مقایسه دقیق هش تمامی رویدادهای نت، میکروتون، شدت و صدا.</div>
+      </div>
+      <div class="test-card" id="cardTest1000">
+        <div style="display:flex;justify-content:space-between;align-items:center;">
+          <b>آزمون ۲: ۱۰۰۰ میزان بدون نت آویزان</b>
+          <span class="badge idle" id="badgeTest1000">اجرا نشده</span>
+        </div>
+        <div id="msgTest1000" style="color:var(--ivory-dim);">شبیه‌سازی کامل ۵ صدا، voice stealing، تغییر ماکروها، Stop و Panic در ۱۰۰۰ میزان متوالی.</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script>
+/* ============================================================================
+ *  CORE CONTRACT — ساز «همراه» (id: "companion")
+ * ============================================================================
+ *  1. Role: User supplies rules and conducts macros; NEVER edits individual notes.
+ *  2. Tuning JSON Schema (compatible with Soloist / تک‌نواز):
+ *     {
+ *       name: string,
+ *       rootMidi: number,
+ *       baseFreqHz: number,
+ *       degrees: Array<{ cents, label, role: "ist"|"shahed"|"stable"|"unstable" }>
+ *     }
+ *  3. PRNG: Mulberry32 deterministic seeded generator.
+ *     Same (seed, rules, macros, mutationOffset) => identical BarEvent[].
+ *  4. Lookahead: Always generates 1 bar ahead (nextBarBuffer).
+ *     Macro and rule edits go into pendingState and commit on the next bar boundary.
+ *  5. Output:
+ *     - Internal Web Audio synthesizer: strict 5-voice pool (MAX_VOICES = 5).
+ *     - Web MIDI Out: guaranteed Note Off on natural end, voice steal, Stop,
+ *       Panic (plus CC123/CC120 on all 16 ch), pagehide, and beforeunload.
+ *     - Microtonal MIDI: MPE (Master ch1, Member ch2..6) or per-channel Pitch Bend.
+ *  6. Verification Invariants:
+ *     - Determinism: run(seed, rules, macros) === run(seed, rules, macros)
+ *     - Zero Hanging Notes: after 1000 bars + Stop/Panic, activeVoices === 0
+ *       and activeMidiNotes === 0.
+ * ============================================================================ */
+
+const CORE_CONTRACT = Object.freeze({
+  id: 'companion',
+  name: 'همراه',
+  maxVoices: 5,
+  lookaheadBars: 1,
+  prng: 'mulberry32',
+  microtonalModes: ['mpe', 'perchannel', 'standard'],
+  contours: ['up', 'down', 'wave', 'free'],
+  midiGuarantees: ['note-end', 'voice-steal', 'stop', 'panic', 'pagehide', 'beforeunload'],
+  editorAllowed: false
+});
+
+const BUILTIN_TUNINGS = [
+  {
+    id: 'shur', name: 'دستگاه شور (D)', rootMidi: 62, baseFreqHz: 440,
+    degrees: [
+      { cents: 0, label: 'ر ایست', role: 'ist' },
+      { cents: 150, label: 'می‌کرن', role: 'unstable' },
+      { cents: 300, label: 'فا', role: 'stable' },
+      { cents: 500, label: 'سل شاهد', role: 'shahed' },
+      { cents: 650, label: 'لاکرن', role: 'unstable' },
+      { cents: 800, label: 'سی‌بمل', role: 'stable' },
+      { cents: 1000, label: 'دو', role: 'unstable' }
+    ]
+  },
+  {
+    id: 'mahur', name: 'دستگاه ماهور (C)', rootMidi: 60, baseFreqHz: 440,
+    degrees: [
+      { cents: 0, label: 'دو ایست', role: 'ist' },
+      { cents: 204, label: 'ر', role: 'stable' },
+      { cents: 390, label: 'می', role: 'stable' },
+      { cents: 498, label: 'فا', role: 'unstable' },
+      { cents: 702, label: 'سل شاهد', role: 'shahed' },
+      { cents: 894, label: 'لا', role: 'stable' },
+      { cents: 1092, label: 'سی', role: 'unstable' }
+    ]
+  },
+  {
+    id: 'homayun', name: 'دستگاه همایون (G)', rootMidi: 67, baseFreqHz: 440,
+    degrees: [
+      { cents: 0, label: 'سل ایست', role: 'ist' },
+      { cents: 150, label: 'لاکرن', role: 'unstable' },
+      { cents: 400, label: 'سی شاهد', role: 'shahed' },
+      { cents: 500, label: 'دو', role: 'stable' },
+      { cents: 700, label: 'ر', role: 'stable' },
+      { cents: 800, label: 'می‌بمل', role: 'unstable' },
+      { cents: 1000, label: 'فا', role: 'unstable' }
+    ]
+  },
+  {
+    id: 'segah', name: 'دستگاه سه‌گاه (E♭)', rootMidi: 63, baseFreqHz: 440,
+    degrees: [
+      { cents: 0, label: 'می‌کرن', role: 'ist' },
+      { cents: 200, label: 'فا', role: 'stable' },
+      { cents: 350, label: 'سل شاهد', role: 'shahed' },
+      { cents: 550, label: 'لاکرن', role: 'unstable' },
+      { cents: 700, label: 'سی‌بمل', role: 'stable' },
+      { cents: 850, label: 'دو', role: 'unstable' },
+      { cents: 1050, label: 'ر', role: 'unstable' }
+    ]
+  },
+  {
+    id: 'chahargah', name: 'دستگاه چهارگاه (C)', rootMidi: 60, baseFreqHz: 440,
+    degrees: [
+      { cents: 0, label: 'دو ایست', role: 'ist' },
+      { cents: 150, label: 'رکرن', role: 'unstable' },
+      { cents: 400, label: 'می', role: 'stable' },
+      { cents: 500, label: 'فا', role: 'unstable' },
+      { cents: 700, label: 'سل شاهد', role: 'shahed' },
+      { cents: 850, label: 'لاکرن', role: 'unstable' },
+      { cents: 1100, label: 'سی', role: 'unstable' }
+    ]
+  },
+  {
+    id: 'nava', name: 'دستگاه نوا (G)', rootMidi: 67, baseFreqHz: 440,
+    degrees: [
+      { cents: 0, label: 'سل ایست', role: 'ist' },
+      { cents: 200, label: 'لا', role: 'stable' },
+      { cents: 300, label: 'سی‌بمل', role: 'stable' },
+      { cents: 500, label: 'دو شاهد', role: 'shahed' },
+      { cents: 700, label: 'ر', role: 'stable' },
+      { cents: 850, label: 'می‌کرن', role: 'unstable' },
+      { cents: 1000, label: 'فا', role: 'unstable' }
+    ]
+  },
+  {
+    id: 'minor', name: 'مینور طبیعی (A)', rootMidi: 57, baseFreqHz: 440,
+    degrees: [
+      { cents: 0, label: 'لا ایست', role: 'ist' },
+      { cents: 200, label: 'سی', role: 'unstable' },
+      { cents: 300, label: 'دو', role: 'stable' },
+      { cents: 500, label: 'ر', role: 'stable' },
+      { cents: 700, label: 'می شاهد', role: 'shahed' },
+      { cents: 800, label: 'فا', role: 'unstable' },
+      { cents: 1000, label: 'سل', role: 'unstable' }
+    ]
+  },
+  {
+    id: 'pentatonic', name: 'پنتاتونیک (C)', rootMidi: 60, baseFreqHz: 440,
+    degrees: [
+      { cents: 0, label: 'دو ایست', role: 'ist' },
+      { cents: 200, label: 'ر', role: 'stable' },
+      { cents: 400, label: 'می', role: 'stable' },
+      { cents: 700, label: 'سل شاهد', role: 'shahed' },
+      { cents: 900, label: 'لا', role: 'unstable' }
+    ]
+  }
+];
+
+/* ---------- Utilities ---------- */
+const NOTE_NAMES = ['C', 'C#', 'D', 'D#', 'E', 'F', 'F#', 'G', 'G#', 'A', 'A#', 'B'];
+const midiToName = m => NOTE_NAMES[((Math.round(m) % 12) + 12) % 12] + (Math.floor(Math.round(m) / 12) - 1);
+const cloneObj = o => JSON.parse(JSON.stringify(o));
+const parseMeter = str => { const [n, d] = str.split('/').map(Number); return { beats: n || 4, unit: d || 4 }; };
+const subdivisionFromEnergy = e01 => e01 < 0.25 ? 1 : (e01 < 0.55 ? 2 : (e01 < 0.80 ? 3 : 4));
+
+function createPRNG(seed) {
+  let a = (seed >>> 0) || 1;
+  return function next() {
+    a |= 0;
+    a = (a + 0x6D2B79F5) | 0;
+    let t = Math.imul(a ^ (a >>> 15), 1 | a);
+    t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t;
+    return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+  };
+}
+
+function buildScalePitchPool(tuning, lowMidi, highMidi) {
+  const pool = [];
+  const baseRoot = tuning.rootMidi;
+  const degs = tuning.degrees;
+  for (let oct = -4; oct <= 5; oct++) {
+    for (let i = 0; i < degs.length; i++) {
+      const d = degs[i];
+      const exactMidi = baseRoot + oct * 12 + d.cents / 100;
+      if (exactMidi >= lowMidi - 0.01 && exactMidi <= highMidi + 0.01) {
+        const nearestMidi = Math.round(exactMidi);
+        pool.push({
+          poolIndex: pool.length,
+          degreeIndex: i,
+          octave: oct,
+          exactMidi,
+          nearestMidi,
+          bendCents: (exactMidi - nearestMidi) * 100,
+          freqHz: (tuning.baseFreqHz || 440) * Math.pow(2, (exactMidi - 69) / 12),
+          label: d.label,
+          role: d.role || 'stable'
+        });
+      }
+    }
+  }
+  pool.sort((a, b) => a.exactMidi - b.exactMidi);
+  pool.forEach((p, idx) => (p.poolIndex = idx));
+  if (!pool.length) {
+    const m = Math.round((lowMidi + highMidi) / 2);
+    pool.push({ poolIndex: 0, degreeIndex: 0, octave: 0, exactMidi: m, nearestMidi: m, bendCents: 0, freqHz: 440 * Math.pow(2, (m - 69) / 12), label: 'ایست', role: 'ist' });
+  }
+  return pool;
+}
+
+function hashEvents(events) {
+  let h = 2166136261 >>> 0;
+  for (let i = 0; i < events.length; i++) {
+    const e = events[i];
+    const s = `${e.bar}|${e.step}|${e.voice}|${e.exactMidi.toFixed(3)}|${e.velocity.toFixed(3)}|${e.durSteps.toFixed(3)}|${e.rule || ''}`;
+    for (let j = 0; j < s.length; j++) {
+      h ^= s.charCodeAt(j);
+      h = Math.imul(h, 16777619) >>> 0;
+    }
+  }
+  return h.toString(16).padStart(8, '0');
+}
+
+/* ---------- Pure Deterministic Bar Generator ---------- */
+function generateBarEvents({ seed, barInPhrase, phraseLength, tuning, rules, macros, mutationOffset = 0, lockedBarEvents = null }) {
+  if (lockedBarEvents) return lockedBarEvents.map(ev => ({ ...ev }));
+
+  const pool = buildScalePitchPool(tuning, rules.rangeLow, rules.rangeHigh);
+  const { beats, unit } = parseMeter(rules.meter);
+  const energy01 = macros.energy / 100;
+  const density01 = macros.density / 100;
+  const tension01 = macros.tension / 100;
+  const subdiv = subdivisionFromEnergy(energy01);
+  const stepsPerBar = beats * subdiv;
+  const barSec = (beats * (60 / rules.bpm)) * (unit === 8 ? 0.5 : 1);
+  const stepSec = barSec / stepsPerBar;
+
+  const barSeed = (seed ^ Math.imul(barInPhrase + 1, 0x9E3779B1) ^ Math.imul(mutationOffset + 17, 0x85EBCA6B)) >>> 0;
+  const rng = createPRNG(barSeed);
+  const isLastBarOfPhrase = (barInPhrase === phraseLength - 1);
+  const istCandidates = pool.filter(p => p.role === 'ist');
+
+  const events = [];
+  const voiceState = Array.from({ length: rules.polyphony }, (_, v) => {
+    const startRatio = rules.polyphony === 1 ? 0.5 : (0.18 + (v / (rules.polyphony - 1)) * 0.64);
+    return {
+      lastPoolIdx: Math.min(pool.length - 1, Math.max(0, Math.round(startRatio * (pool.length - 1)))),
+      lastLeap: 0
+    };
+  });
+
+  function pickNextPitch(vIdx, progressInPhrase, isEndingStep) {
+    const vs = voiceState[vIdx];
+    const current = vs.lastPoolIdx;
+
+    if (rules.returnIst && isEndingStep && vIdx === 0 && istCandidates.length > 0) {
+      let best = istCandidates[0], bestDist = Infinity;
+      for (const c of istCandidates) {
+        const d = Math.abs(c.poolIndex - current);
+        if (d < bestDist) { bestDist = d; best = c; }
+      }
+      vs.lastLeap = best.poolIndex - current;
+      vs.lastPoolIdx = best.poolIndex;
+      return { pitch: best, rule: 'بازگشت ایست' };
+    }
+
+    const leapLimit = Math.max(1, rules.leapLimit);
+    const minIdx = Math.max(0, current - leapLimit);
+    const maxIdx = Math.min(pool.length - 1, current + leapLimit);
+    let contourDir = 0;
+    if (macros.contour === 'up') contourDir = 1;
+    else if (macros.contour === 'down') contourDir = -1;
+    else if (macros.contour === 'wave') contourDir = Math.cos(progressInPhrase * Math.PI * 2);
+
+    const needComp = rules.compensateLeap && Math.abs(vs.lastLeap) >= 3;
+    const compDir = needComp ? -Math.sign(vs.lastLeap) : 0;
+    let appliedRule = '';
+
+    let totalW = 0;
+    const weights = [];
+    for (let i = minIdx; i <= maxIdx; i++) {
+      const p = pool[i];
+      const delta = i - current;
+      let w = 1.0;
+
+      if (p.role === 'ist') w *= (1.7 - tension01 * 0.9);
+      else if (p.role === 'shahed') w *= (1.5 - tension01 * 0.4);
+      else if (p.role === 'unstable') w *= (0.35 + tension01 * 2.1);
+      else w *= (1.05 - tension01 * 0.25);
+
+      w *= 1 / (1 + Math.abs(delta) * 0.35);
+
+      if (contourDir !== 0 && delta !== 0) {
+        w *= Math.max(0.25, 1 + Math.sign(delta) * contourDir * 0.75);
+      }
+
+      if (needComp) {
+        if (Math.sign(delta) === compDir && Math.abs(delta) <= 2) { w *= 3.8; appliedRule = 'جبران پرش'; }
+        else w *= 0.22;
+      }
+
+      if (rules.polyphony > 1 && vIdx > 0) {
+        const targetPos = (vIdx / (rules.polyphony - 1)) * (pool.length - 1);
+        w *= 1 / (1 + Math.abs(i - targetPos) * 0.08);
+      }
+
+      w = Math.max(0.01, w);
+      weights.push({ p, w });
+      totalW += w;
+    }
+
+    let r = rng() * totalW;
+    let chosen = weights[weights.length - 1].p;
+    for (const item of weights) {
+      r -= item.w;
+      if (r <= 0) { chosen = item.p; break; }
+    }
+
+    const leap = chosen.poolIndex - current;
+    if (!appliedRule && Math.abs(leap) === leapLimit && leapLimit >= 3) appliedRule = `سقف پرش ${leapLimit}`;
+    vs.lastLeap = leap;
+    vs.lastPoolIdx = chosen.poolIndex;
+    return { pitch: chosen, rule: appliedRule };
+  }
+
+  for (let step = 0; step < stepsPerBar; step++) {
+    const progressInPhrase = (barInPhrase + step / stepsPerBar) / phraseLength;
+    const isBeatHead = (step % subdiv === 0);
+    const isEndingStep = isLastBarOfPhrase && (step === stepsPerBar - subdiv);
+
+    if (rules.silenceEnabled && !isEndingStep) {
+      const isBreathPos = (step === stepsPerBar - 1) || (step > 0 && step === Math.floor(stepsPerBar / 2));
+      if (isBreathPos && rng() < rules.silenceWeight / 100) continue;
+    }
+
+    for (let v = 0; v < rules.polyphony; v++) {
+      const voiceDensity = v === 0 ? density01 : density01 * (0.58 - (v - 1) * 0.08);
+      const triggerProb = isEndingStep && rules.returnIst && v === 0
+        ? 0.96
+        : Math.max(0.05, Math.min(1, voiceDensity * (isBeatHead ? 1.15 : 0.88)));
+
+      if (rng() > triggerProb) continue;
+
+      const { pitch, rule } = pickNextPitch(v, progressInPhrase, isEndingStep);
+      const velocity = Math.max(0.15, Math.min(1.0, (0.25 + energy01 * 0.65) + (rng() - 0.5) * 0.14 + (isBeatHead ? 0.08 : -0.04)));
+      const maxDurSteps = Math.max(0.5, stepsPerBar - step);
+      let durSteps = v === 0 ? (0.85 + rng() * 0.95) : (1.1 + rng() * 1.4);
+      if (isEndingStep && rules.returnIst && v === 0) durSteps = Math.max(1.0, stepsPerBar - step - 0.15);
+      durSteps = Math.min(maxDurSteps - 0.08, Math.max(0.35, durSteps));
+
+      events.push({
+        bar: barInPhrase, step, stepsPerBar,
+        startOffsetSec: step * stepSec,
+        durSec: Math.max(0.06, durSteps * stepSec),
+        durSteps, voice: v,
+        exactMidi: pitch.exactMidi, nearestMidi: pitch.nearestMidi, bendCents: pitch.bendCents,
+        freqHz: pitch.freqHz, label: pitch.label, role: pitch.role, velocity, rule: rule || ''
+      });
+    }
+  }
+  return events;
+}
+
+/* ---------- 5-Voice Internal Synth + Guaranteed Note-Off MIDI Engine ---------- */
+class AudioMidiEngine {
+  constructor() {
+    this.ctx = null; this.masterGain = null;
+    this.delayNode = null; this.delayFeedback = null; this.delayWet = null;
+    this.midiAccess = null; this.midiOutput = null;
+    this.activeVoices = new Array(CORE_CONTRACT.maxVoices).fill(null);
+    this.activeMidiMap = new Map();
+    this.pendingTimers = new Set();
+    this.internalEnabled = true;
+    this.timbre = 'pluck';
+    this.volume = 0.75;
+    this.microMode = 'mpe';
+    this.bendRange = 48;
+  }
+
+  ensureAudio() {
+    if (!this.ctx) {
+      const AC = window.AudioContext || window.webkitAudioContext;
+      if (!AC) return null;
+      this.ctx = new AC();
+      this.masterGain = this.ctx.createGain();
+      this.masterGain.gain.value = this.volume * 0.55;
+      this.delayNode = this.ctx.createDelay(1.0);
+      this.delayNode.delayTime.value = 0.28;
+      this.delayFeedback = this.ctx.createGain();
+      this.delayFeedback.gain.value = 0.24;
+      this.delayWet = this.ctx.createGain();
+      this.delayWet.gain.value = 0.20;
+      this.masterGain.connect(KH.out(this.ctx));
+      this.masterGain.connect(this.delayNode);
+      this.delayNode.connect(this.delayFeedback);
+      this.delayFeedback.connect(this.delayNode);
+      this.delayNode.connect(this.delayWet);
+      this.delayWet.connect(KH.out(this.ctx));
+    }
+    if (this.ctx.state === 'suspended') this.ctx.resume().catch(() => {});
+    return this.ctx;
+  }
+
+  setVolume(v) {
+    this.volume = v;
+    if (this.masterGain && this.ctx) this.masterGain.gain.setTargetAtTime(v * 0.55, this.ctx.currentTime, 0.02);
+  }
+
+  async initMidi(onUpdate) {
+    if (!navigator.requestMIDIAccess) { onUpdate([], 'عدم پشتیبانی'); return; }
+    try {
+      this.midiAccess = await navigator.requestMIDIAccess({ sysex: false });
+      const sync = () => {
+        const list = Array.from(this.midiAccess.outputs.values());
+        onUpdate(list, list.length ? `${list.length} دستگاه` : 'بدون اتصال');
+      };
+      this.midiAccess.onstatechange = sync;
+      sync();
+    } catch (_) { onUpdate([], 'دسترسی مسدود'); }
+  }
+
+  setMidiOutput(id) {
+    if (!this.midiAccess) { this.midiOutput = null; return; }
+    this.allNotesOff(true);
+    this.midiOutput = id ? this.midiAccess.outputs.get(id) || null : null;
+    if (this.midiOutput) this.sendPitchBendRangeRPN();
+  }
+
+  sendPitchBendRangeRPN() {
+    if (!this.midiOutput) return;
+    const startCh = this.microMode === 'mpe' ? 1 : 0;
+    for (let i = 0; i < CORE_CONTRACT.maxVoices; i++) {
+      const ch = (startCh + i) & 0x0f;
+      this.midiOutput.send([0xB0 | ch, 101, 0]);
+      this.midiOutput.send([0xB0 | ch, 100, 0]);
+      this.midiOutput.send([0xB0 | ch, 6, this.bendRange]);
+      this.midiOutput.send([0xB0 | ch, 38, 0]);
+    }
+  }
+
+  channelForVoice(v) {
+    if (this.microMode === 'mpe') return (1 + (v % CORE_CONTRACT.maxVoices)) & 0x0f;
+    if (this.microMode === 'perchannel') return (v % CORE_CONTRACT.maxVoices) & 0x0f;
+    return 0;
+  }
+
+  sendPitchBend(ch, bendCents) {
+    if (!this.midiOutput || this.microMode === 'standard') return;
+    const norm = Math.max(-1, Math.min(1, (bendCents / 100) / Math.max(1, this.bendRange)));
+    const val = Math.round(8192 + norm * 8191);
+    this.midiOutput.send([0xE0 | (ch & 0x0f), val & 0x7f, (val >> 7) & 0x7f]);
+  }
+
+  sendNoteOnMidi(voiceIdx, midiNote, velocity, bendCents) {
+    const ch = this.channelForVoice(voiceIdx);
+    const note = Math.max(0, Math.min(127, Math.round(midiNote)));
+    const vel = Math.max(1, Math.min(127, Math.round(velocity * 127)));
+    const key = `v${voiceIdx}`;
+    if (this.activeMidiMap.has(key)) this.sendNoteOffKey(key);
+    if (this.midiOutput) {
+      this.sendPitchBend(ch, bendCents);
+      this.midiOutput.send([0x90 | ch, note, vel]);
+    }
+    this.activeMidiMap.set(key, { ch, note, voice: voiceIdx });
+  }
+
+  sendNoteOffKey(key) {
+    const entry = this.activeMidiMap.get(key);
+    if (!entry) return;
+    if (this.midiOutput) this.midiOutput.send([0x80 | (entry.ch & 0x0f), entry.note & 0x7f, 0]);
+    this.activeMidiMap.delete(key);
+  }
+
+  triggerVoice(ev, playInternal = true, delayMs = 0) {
+    const vIdx = ev.voice % CORE_CONTRACT.maxVoices;
+    const run = () => {
+      this.stopVoiceSlot(vIdx);
+      const nowMs = performance.now();
+      this.activeVoices[vIdx] = { ...ev, voice: vIdx, startMs: nowMs, endMs: nowMs + ev.durSec * 1000, nodes: null };
+      this.sendNoteOnMidi(vIdx, ev.nearestMidi, ev.velocity, ev.bendCents);
+
+      if (playInternal && this.internalEnabled && this.ctx && this.masterGain) {
+        const now = this.ctx.currentTime;
+        const osc1 = this.ctx.createOscillator();
+        const osc2 = this.ctx.createOscillator();
+        const filter = this.ctx.createBiquadFilter();
+        const env = this.ctx.createGain();
+
+        if (this.timbre === 'pluck') {
+          osc1.type = 'sawtooth'; osc2.type = 'triangle'; osc2.detune.value = 4;
+          filter.type = 'lowpass';
+          filter.frequency.setValueAtTime(Math.min(5200, ev.freqHz * 7), now);
+          filter.frequency.exponentialRampToValueAtTime(Math.max(260, ev.freqHz * 1.6), now + Math.min(0.45, ev.durSec));
+          filter.Q.value = 2.2;
+          env.gain.setValueAtTime(0.0001, now);
+          env.gain.linearRampToValueAtTime(ev.velocity * 0.34, now + 0.009);
+          env.gain.exponentialRampToValueAtTime(0.0001, now + ev.durSec + 0.14);
+        } else if (this.timbre === 'bowed') {
+          osc1.type = 'sawtooth'; osc2.type = 'sawtooth'; osc2.detune.value = 7;
+          filter.type = 'bandpass';
+          filter.frequency.setValueAtTime(ev.freqHz * 2.1, now);
+          filter.Q.value = 1.6;
+          env.gain.setValueAtTime(0.0001, now);
+          env.gain.linearRampToValueAtTime(ev.velocity * 0.22, now + Math.min(0.11, ev.durSec * 0.35));
+          env.gain.setValueAtTime(ev.velocity * 0.18, now + Math.max(0.05, ev.durSec * 0.78));
+          env.gain.exponentialRampToValueAtTime(0.0001, now + ev.durSec + 0.18);
+        } else {
+          osc1.type = 'sine'; osc2.type = 'triangle'; osc2.detune.value = 3;
+          filter.type = 'lowpass';
+          filter.frequency.value = Math.min(2800, ev.freqHz * 4);
+          env.gain.setValueAtTime(0.0001, now);
+          env.gain.linearRampToValueAtTime(ev.velocity * 0.28, now + 0.05);
+          env.gain.exponentialRampToValueAtTime(0.0001, now + ev.durSec + 0.22);
+        }
+
+        osc1.frequency.setValueAtTime(ev.freqHz, now);
+        osc2.frequency.setValueAtTime(ev.freqHz, now);
+        osc1.connect(filter); osc2.connect(filter); filter.connect(env); env.connect(this.masterGain);
+        osc1.start(now); osc2.start(now);
+        const stopAt = now + ev.durSec + 0.25;
+        osc1.stop(stopAt); osc2.stop(stopAt);
+        if (this.activeVoices[vIdx]) this.activeVoices[vIdx].nodes = { osc1, osc2, env };
+      }
+
+      const offTimer = setTimeout(() => {
+        this.pendingTimers.delete(offTimer);
+        const cur = this.activeVoices[vIdx];
+        if (cur && cur.startMs === nowMs) {
+          this.activeVoices[vIdx] = null;
+          this.sendNoteOffKey(`v${vIdx}`);
+        }
+      }, Math.max(40, ev.durSec * 1000));
+      this.pendingTimers.add(offTimer);
+    };
+
+    if (delayMs <= 2) run();
+    else {
+      const t = setTimeout(() => { this.pendingTimers.delete(t); run(); }, delayMs);
+      this.pendingTimers.add(t);
+    }
+  }
+
+  stopVoiceSlot(vIdx) {
+    const slot = this.activeVoices[vIdx];
+    if (slot && slot.nodes && this.ctx) {
+      try {
+        const now = this.ctx.currentTime;
+        slot.nodes.env.gain.cancelScheduledValues(now);
+        slot.nodes.env.gain.setTargetAtTime(0.0001, now, 0.015);
+        slot.nodes.osc1.stop(now + 0.06);
+        slot.nodes.osc2.stop(now + 0.06);
+      } catch (_) {}
+    }
+    this.activeVoices[vIdx] = null;
+    this.sendNoteOffKey(`v${vIdx}`);
+  }
+
+  allNotesOff(sendPanicCC = false) {
+    for (const t of this.pendingTimers) clearTimeout(t);
+    this.pendingTimers.clear();
+    for (let v = 0; v < CORE_CONTRACT.maxVoices; v++) this.stopVoiceSlot(v);
+    for (const key of Array.from(this.activeMidiMap.keys())) this.sendNoteOffKey(key);
+    if (sendPanicCC && this.midiOutput) {
+      for (let ch = 0; ch < 16; ch++) {
+        this.midiOutput.send([0xB0 | ch, 123, 0]);
+        this.midiOutput.send([0xB0 | ch, 120, 0]);
+      }
+    }
+  }
+
+  getActiveCount() { return this.activeVoices.filter(Boolean).length; }
+}
+
+/* ---------- State ---------- */
+const state = {
+  playing: false,
+  tuning: cloneObj(BUILTIN_TUNINGS[0]),
+  seed: 48271,
+  mutationOffset: 0,
+  mutationCount: 0,
+  repMut: 30,
+  locked: false,
+  lockedPhrase: null,
+  evolve: false,
+  undoStack: [],
+  rules: {
+    meter: '4/4', phraseLength: 4, polyphony: 3, rangeLow: 48, rangeHigh: 79,
+    bpm: 96, leapLimit: 4, returnIst: true, compensateLeap: true,
+    silenceEnabled: true, silenceWeight: 25
+  },
+  macros: { energy: 65, density: 60, tension: 35, contour: 'wave' },
+  pendingRules: null,
+  pendingMacros: null,
+  globalBar: 0,
+  barInPhrase: 0,
+  barStartMs: 0,
+  barDurationMs: 2500,
+  currentBarEvents: [],
+  nextBarEvents: [],
+  nextBarTimer: null,
+  lastRuleTriggered: '—'
+};
+
+const engine = new AudioMidiEngine();
+const $ = id => document.getElementById(id);
+
+let toastTimer = null;
+function showToast(msg) {
+  const el = $('toast');
+  el.textContent = msg;
+  el.classList.add('show');
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(() => el.classList.remove('show'), 2100);
+}
+
+/* ---------- GIANT ONE-KNOB SVG BUILDER & INTERACTION ---------- */
+const KNOB_CONFIGS = [
+  { key: 'energy',  svgId: 'svgEnergy',  capId: 'capEnergy',  modId: 'modEnergy',  dialId: 'dialEnergy',  min: 0, max: 100, def: 65, color: '#d61844', glow: '#9f0028', detents: [0, 25, 55, 80, 100] },
+  { key: 'density', svgId: 'svgDensity', capId: 'capDensity', modId: 'modDensity', dialId: 'dialDensity', min: 5, max: 100, def: 60, color: '#adb495', glow: '#cdd4b7', detents: [] },
+  { key: 'tension', svgId: 'svgTension', capId: 'capTension', modId: 'modTension', dialId: 'dialTension', min: 0, max: 100, def: 35, color: '#d61844', glow: '#9f0028', detents: [] },
+  { key: 'repMut',  svgId: 'svgRepMut',  capId: 'capRepMut',  modId: 'modRepMut',  dialId: 'dialRepMut',  min: 0, max: 100, def: 30, color: '#eaeaea', glow: '#adb495', detents: [] }
+];
+
+function polarToXY(cx, cy, r, deg) {
+  const rad = (deg - 90) * Math.PI / 180;
+  return { x: cx + r * Math.cos(rad), y: cy + r * Math.sin(rad) };
+}
+
+function arcPath(cx, cy, r, startDeg, endDeg) {
+  if (Math.abs(endDeg - startDeg) < 0.2) return '';
+  const start = polarToXY(cx, cy, r, endDeg);
+  const end = polarToXY(cx, cy, r, startDeg);
+  const large = Math.abs(endDeg - startDeg) > 180 ? 1 : 0;
+  return `M ${start.x.toFixed(2)} ${start.y.toFixed(2)} A ${r} ${r} 0 ${large} 0 ${end.x.toFixed(2)} ${end.y.toFixed(2)}`;
+}
+
+function renderOneKnob(cfg, activeVal, pendingVal = null) {
+  const svg = $(cfg.svgId);
+  const cap = $(cfg.capId);
+  const mod = $(cfg.modId);
+  const norm = v => Math.max(0, Math.min(1, (v - cfg.min) / (cfg.max - cfg.min)));
+  const angleFor = v => -135 + norm(v) * 270;
+
+  const isPend = pendingVal !== null && pendingVal !== activeVal;
+  const displayVal = pendingVal !== null ? pendingVal : activeVal;
+  const activeAng = angleFor(activeVal);
+  const dispAng = angleFor(displayVal);
+
+  cap.style.transform = `rotate(${dispAng.toFixed(1)}deg)`;
+  mod.classList.toggle('is-pending', isPend);
+
+  const cx = 100, cy = 100, rArc = 84, rTickIn = 91, rTickOut = 97;
+  const tickCount = 29;
+  let ticks = '';
+  for (let i = 0; i < tickCount; i++) {
+    const t = i / (tickCount - 1);
+    const ang = -135 + t * 270;
+    const major = i % 7 === 0;
+    const p1 = polarToXY(cx, cy, major ? rTickIn - 2 : rTickIn, ang);
+    const p2 = polarToXY(cx, cy, major ? rTickOut + 1 : rTickOut, ang);
+    const lit = t <= norm(displayVal) + 0.005;
+    ticks += `<line x1="${p1.x.toFixed(1)}" y1="${p1.y.toFixed(1)}" x2="${p2.x.toFixed(1)}" y2="${p2.y.toFixed(1)}" stroke="${lit ? cfg.color : 'rgba(234,234,234,0.18)'}" stroke-width="${major ? 2.4 : 1.4}" stroke-linecap="round" />`;
+  }
+
+  const track = arcPath(cx, cy, rArc, -135, 135);
+  const valArc = arcPath(cx, cy, rArc, -135, dispAng);
+  const activeGhost = isPend ? arcPath(cx, cy, rArc - 6, -135, activeAng) : '';
+
+  svg.innerHTML = `
+    <defs>
+      <filter id="gl-${cfg.key}" x="-30%" y="-30%" width="160%" height="160%">
+        <feGaussianBlur stdDeviation="3.2" result="b" />
+        <feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge>
+      </filter>
+    </defs>
+    ${ticks}
+    <path d="${track}" fill="none" stroke="rgba(234,234,234,0.09)" stroke-width="5" stroke-linecap="round" />
+    ${activeGhost ? `<path d="${activeGhost}" fill="none" stroke="rgba(173,180,149,0.55)" stroke-width="2.5" stroke-dasharray="4 4" stroke-linecap="round" />` : ''}
+    ${valArc ? `<path d="${valArc}" fill="none" stroke="${isPend ? '#adb495' : cfg.color}" stroke-width="5.5" stroke-linecap="round" filter="url(#gl-${cfg.key})" />` : ''}
+  `;
+}
+
+function updateAllKnobs() {
+  const pm = state.pendingMacros;
+  renderOneKnob(KNOB_CONFIGS[0], state.macros.energy, pm ? pm.energy : null);
+  renderOneKnob(KNOB_CONFIGS[1], state.macros.density, pm ? pm.density : null);
+  renderOneKnob(KNOB_CONFIGS[2], state.macros.tension, pm ? pm.tension : null);
+  renderOneKnob(KNOB_CONFIGS[3], state.repMut, null);
+
+  const em = pm || state.macros;
+  const sub = subdivisionFromEnergy(em.energy / 100);
+  $('valEnergy').textContent = `${em.energy}%`;
+  $('subEnergy').textContent = `شدت · مقسوم‌علیه ${sub}x`;
+  $('valDensity').textContent = `${em.density}%`;
+  $('valTension').textContent = `${em.tension}%`;
+  $('valRepMut').textContent = `${state.repMut}%`;
+  $('subRepMut').textContent = state.repMut < 15 ? 'تکرار دقیق عبارت' : (state.repMut < 55 ? 'جهش نرم و موسیقایی' : 'جهش گسترده و آزاد');
+
+  const cMap = { up: 'UP · بالا', down: 'DOWN · پایین', wave: 'WAVE · موج', free: 'FREE · آزاد' };
+  $('lblContourTag').textContent = cMap[em.contour] || 'WAVE';
+  document.querySelectorAll('#segContour button').forEach(btn => {
+    btn.classList.toggle('active', btn.dataset.contour === em.contour);
+  });
+}
+
+function attachKnobPointer(cfg) {
+  const dial = $(cfg.dialId);
+  const mod = $(cfg.modId);
+
+  const setKnobVal = v => {
+    const clamped = Math.round(Math.max(cfg.min, Math.min(cfg.max, v)));
+    if (cfg.key === 'repMut') {
+      state.repMut = clamped;
+      updateAllKnobs();
+    } else {
+      stageMacro(cfg.key, clamped);
+    }
+  };
+
+  const getCurrentVal = () => {
+    if (cfg.key === 'repMut') return state.repMut;
+    return (state.pendingMacros || state.macros)[cfg.key];
+  };
+
+  dial.addEventListener('pointerdown', e => {
+    e.preventDefault();
+    dial.setPointerCapture(e.pointerId);
+    mod.classList.add('dragging');
+    const startY = e.clientY;
+    const startX = e.clientX;
+    const startVal = getCurrentVal();
+
+    const onMove = ev => {
+      const sens = ev.shiftKey ? 0.25 : 0.72;
+      const delta = ((startY - ev.clientY) + (ev.clientX - startX) * 0.45) * sens;
+      setKnobVal(startVal + delta);
+    };
+    const onUp = () => {
+      mod.classList.remove('dragging');
+      dial.removeEventListener('pointermove', onMove);
+      dial.removeEventListener('pointerup', onUp);
+      dial.removeEventListener('pointercancel', onUp);
+    };
+    dial.addEventListener('pointermove', onMove);
+    dial.addEventListener('pointerup', onUp);
+    dial.addEventListener('pointercancel', onUp);
+  });
+
+  dial.addEventListener('wheel', e => {
+    e.preventDefault();
+    const step = e.shiftKey ? 1 : 3;
+    setKnobVal(getCurrentVal() + (e.deltaY < 0 ? step : -step));
+  }, { passive: false });
+
+  dial.addEventListener('dblclick', () => setKnobVal(cfg.def));
+  dial.addEventListener('keydown', e => {
+    if (e.key === 'ArrowUp' || e.key === 'ArrowRight') { e.preventDefault(); setKnobVal(getCurrentVal() + 2); }
+    else if (e.key === 'ArrowDown' || e.key === 'ArrowLeft') { e.preventDefault(); setKnobVal(getCurrentVal() - 2); }
+  });
+}
+
+/* ---------- Staging, Lookahead Scheduler & Transport ---------- */
+function getEffectiveRules() { return state.pendingRules || state.rules; }
+
+function stageMacro(key, value) {
+  if (!state.pendingMacros) state.pendingMacros = cloneObj(state.macros);
+  state.pendingMacros[key] = value;
+  if (!state.playing) {
+    state.macros = cloneObj(state.pendingMacros);
+    state.pendingMacros = null;
+    refreshLookaheadPreview();
+  }
+  updateAllKnobs();
+  updateStatusUI();
+}
+
+function stageRule(key, value) {
+  if (!state.pendingRules) state.pendingRules = cloneObj(state.rules);
+  state.pendingRules[key] = value;
+  if (!state.playing) {
+    state.rules = cloneObj(state.pendingRules);
+    state.pendingRules = null;
+    refreshLookaheadPreview();
+  }
+  updateStatusUI();
+}
+
+function barDurationFromRules(r) {
+  const { beats, unit } = parseMeter(r.meter);
+  return (beats * (60 / r.bpm) * (unit === 8 ? 0.5 : 1)) * 1000;
+}
+
+function generateCurrentLookaheadPair() {
+  const lockedCur = state.locked && state.lockedPhrase ? state.lockedPhrase[state.barInPhrase % state.lockedPhrase.length] : null;
+  state.currentBarEvents = generateBarEvents({
+    seed: state.seed, barInPhrase: state.barInPhrase, phraseLength: state.rules.phraseLength,
+    tuning: state.tuning, rules: state.rules, macros: state.macros, mutationOffset: state.mutationOffset, lockedBarEvents: lockedCur
+  });
+  const nextBip = (state.barInPhrase + 1) % state.rules.phraseLength;
+  const lockedNext = state.locked && state.lockedPhrase ? state.lockedPhrase[nextBip % state.lockedPhrase.length] : null;
+  state.nextBarEvents = generateBarEvents({
+    seed: state.seed, barInPhrase: nextBip, phraseLength: state.rules.phraseLength,
+    tuning: state.tuning, rules: state.rules, macros: state.macros, mutationOffset: state.mutationOffset, lockedBarEvents: lockedNext
+  });
+}
+
+function refreshLookaheadPreview() {
+  generateCurrentLookaheadPair();
+  drawLockedCanvas();
+}
+
+function startPlayback() {
+  if (state.playing) { stopPlayback(); return; }
+  engine.ensureAudio();
+  state.playing = true;
+  state.globalBar = 0;
+  state.barInPhrase = 0;
+  if (state.pendingMacros) { state.macros = state.pendingMacros; state.pendingMacros = null; }
+  if (state.pendingRules) { state.rules = state.pendingRules; state.pendingRules = null; }
+  generateCurrentLookaheadPair();
+  playCurrentBar();
+  updateAllKnobs();
+  updateStatusUI();
+  $('btnPlay').textContent = '❚❚ اجرا';
+  $('btnPlay').classList.add('playing');
+}
+
+function playCurrentBar() {
+  if (!state.playing) return;
+  const durMs = barDurationFromRules(state.rules);
+  state.barStartMs = state.nextAt && Math.abs(performance.now() - state.nextAt) < 120 ? state.nextAt : performance.now();
+  state.nextAt = state.barStartMs + durMs;
+  state.barDurationMs = durMs;
+
+  for (const ev of state.currentBarEvents) {
+    const delayMs = ev.startOffsetSec * 1000;
+    engine.triggerVoice(ev, true, delayMs);
+    const rt = setTimeout(() => {
+      if (!state.playing) return;
+      if (ev.rule) {
+        state.lastRuleTriggered = ev.rule;
+        $('lblLastRule').textContent = ev.rule;
+      }
+    }, Math.max(0, delayMs));
+    engine.pendingTimers.add(rt);
+  }
+  updateStatusUI();
+
+  clearTimeout(state.nextBarTimer);
+  state.nextBarTimer = setTimeout(() => {
+    if (!state.playing) return;
+    const hadPending = !!(state.pendingMacros || state.pendingRules);
+    if (state.pendingMacros) { state.macros = state.pendingMacros; state.pendingMacros = null; }
+    if (state.pendingRules) { state.rules = state.pendingRules; state.pendingRules = null; }
+
+    state.globalBar++;
+    const prevBip = state.barInPhrase;
+    state.barInPhrase = (state.barInPhrase + 1) % state.rules.phraseLength;
+
+    if (state.barInPhrase === 0 && prevBip !== 0 && state.evolve && !state.locked) {
+      applyMutation(true);
+    }
+
+    if (hadPending) {
+      const lc = state.locked && state.lockedPhrase ? state.lockedPhrase[state.barInPhrase % state.lockedPhrase.length] : null;
+      state.currentBarEvents = generateBarEvents({
+        seed: state.seed, barInPhrase: state.barInPhrase, phraseLength: state.rules.phraseLength,
+        tuning: state.tuning, rules: state.rules, macros: state.macros, mutationOffset: state.mutationOffset, lockedBarEvents: lc
+      });
+    } else {
+      state.currentBarEvents = state.nextBarEvents;
+    }
+
+    const nextBip = (state.barInPhrase + 1) % state.rules.phraseLength;
+    const ln = state.locked && state.lockedPhrase ? state.lockedPhrase[nextBip % state.lockedPhrase.length] : null;
+    state.nextBarEvents = generateBarEvents({
+      seed: state.seed, barInPhrase: nextBip, phraseLength: state.rules.phraseLength,
+      tuning: state.tuning, rules: state.rules, macros: state.macros, mutationOffset: state.mutationOffset, lockedBarEvents: ln
+    });
+
+    updateAllKnobs();
+    playCurrentBar();
+  }, Math.max(20, state.nextAt - performance.now()));
+}
+
+function stopPlayback() {
+  state.playing = false;
+  clearTimeout(state.nextBarTimer);
+  state.nextBarTimer = null;
+  engine.allNotesOff(false);
+  $('btnPlay').textContent = '▶ پخش';
+  $('btnPlay').classList.remove('playing');
+  updateStatusUI();
+}
+
+function panicAllOff() {
+  state.playing = false;
+  clearTimeout(state.nextBarTimer);
+  state.nextBarTimer = null;
+  engine.allNotesOff(true);
+  $('btnPlay').textContent = '▶ پخش';
+  $('btnPlay').classList.remove('playing');
+  state.lastRuleTriggered = 'Panic: خاموش';
+  updateStatusUI();
+  showToast('پانیک اجرا شد — تمام ۵ صدا و ۱۶ کانال MIDI خاموش شدند.');
+}
+
+window.addEventListener('beforeunload', () => engine.allNotesOff(true));
+window.addEventListener('pagehide', () => engine.allNotesOff(true));
+
+/* ---------- Phrase Controls ---------- */
+function captureFullPhrase() {
+  return Array.from({ length: state.rules.phraseLength }, (_, b) =>
+    generateBarEvents({
+      seed: state.seed, barInPhrase: b, phraseLength: state.rules.phraseLength,
+      tuning: state.tuning, rules: state.rules, macros: state.macros, mutationOffset: state.mutationOffset
+    })
+  );
+}
+
+function toggleLock() {
+  if (state.locked) {
+    state.locked = false;
+    state.lockedPhrase = null;
+    $('btnLock').classList.remove('active');
+    $('btnLock').textContent = '🔓 Lock';
+    $('lockedRow').classList.remove('is-locked');
+    $('lblLockTitle').textContent = 'عبارت آزاد';
+    showToast('قفل عبارت باز شد.');
+  } else {
+    state.locked = true;
+    state.lockedPhrase = captureFullPhrase();
+    $('btnLock').classList.add('active');
+    $('btnLock').textContent = '🔒 Locked';
+    $('lockedRow').classList.add('is-locked');
+    $('lblLockTitle').textContent = 'عبارت قفل‌شده';
+    showToast('عبارت قفل شد و عیناً تکرار می‌شود.');
+  }
+  refreshLookaheadPreview();
+  updateStatusUI();
+}
+
+function applyMutation(silent = false) {
+  if (state.locked) { if (!silent) showToast('عبارت قفل است.'); return; }
+  state.undoStack.push({ seed: state.seed, mutationOffset: state.mutationOffset, mutationCount: state.mutationCount });
+  if (state.undoStack.length > 30) state.undoStack.shift();
+  const amount = Math.max(1, Math.round(state.repMut / 12));
+  const rng = createPRNG((state.seed + state.mutationOffset * 97 + 13) >>> 0);
+  state.mutationOffset += amount + Math.floor(rng() * 3);
+  state.mutationCount++;
+
+  if (!state.playing) refreshLookaheadPreview();
+  else {
+    const nextBip = (state.barInPhrase + 1) % state.rules.phraseLength;
+    state.nextBarEvents = generateBarEvents({
+      seed: state.seed, barInPhrase: nextBip, phraseLength: state.rules.phraseLength,
+      tuning: state.tuning, rules: state.rules, macros: state.macros, mutationOffset: state.mutationOffset
+    });
+  }
+  drawLockedCanvas();
+  updateStatusUI();
+  if (!silent) showToast(`جهش #${state.mutationCount} اعمال شد.`);
+}
+
+function undoMutation() {
+  if (!state.undoStack.length) return;
+  const prev = state.undoStack.pop();
+  state.seed = prev.seed;
+  state.mutationOffset = prev.mutationOffset;
+  state.mutationCount = prev.mutationCount;
+  $('inpSeed').value = state.seed;
+  refreshLookaheadPreview();
+  updateStatusUI();
+  showToast('جهش آخر بازگردانده شد.');
+}
+
+/* ---------- UI Sync ---------- */
+function renderScaleSelect() {
+  const sel = $('selScale');
+  sel.innerHTML = '';
+  BUILTIN_TUNINGS.forEach(t => {
+    const opt = document.createElement('option');
+    opt.value = t.id;
+    opt.textContent = t.name;
+    sel.appendChild(opt);
+  });
+  sel.value = state.tuning.id || BUILTIN_TUNINGS[0].id;
+  renderDegreeStrip();
+}
+
+function renderDegreeStrip() {
+  const wrap = $('degreeStrip');
+  wrap.innerHTML = '';
+  state.tuning.degrees.forEach(d => {
+    const el = document.createElement('div');
+    el.className = `deg-pill ${d.role}`;
+    el.innerHTML = `<b>${d.label}</b><span>${d.cents}¢</span>`;
+    wrap.appendChild(el);
+  });
+}
+
+function renderVoiceStrip() {
+  const strip = $('voiceStrip');
+  if (strip.children.length !== CORE_CONTRACT.maxVoices) {
+    strip.innerHTML = '';
+    for (let i = 0; i < CORE_CONTRACT.maxVoices; i++) {
+      const d = document.createElement('div');
+      d.className = 'voice-pill'; d.id = `vp-${i}`;
+      d.innerHTML = `<div class="vtop"><span>V${i + 1}</span><span id="vc-${i}">—</span></div><div class="vnote" id="vn-${i}">آماده</div>`;
+      strip.appendChild(d);
+    }
+  }
+  for (let i = 0; i < CORE_CONTRACT.maxVoices; i++) {
+    const slot = engine.activeVoices[i];
+    const el = $(`vp-${i}`);
+    $(`vc-${i}`).textContent = `ch${engine.channelForVoice(i) + 1}`;
+    if (slot) {
+      el.className = `voice-pill ${slot.role === 'ist' ? 'ist' : 'active'}`;
+      $(`vn-${i}`).textContent = slot.label;
+    } else {
+      el.className = 'voice-pill';
+      $(`vn-${i}`).textContent = i < state.rules.polyphony ? 'آماده' : 'خاموش';
+    }
+  }
+}
+
+function updateStatusUI() {
+  $('lblStatus').textContent = state.playing ? 'پخش' : 'متوقف';
+  $('dotPlay').className = `dot ${state.playing ? 'live' : ''}`;
+  $('lblBar').textContent = state.playing ? String(state.globalBar + 1) : '0';
+  $('lblLookaheadBar').textContent = state.playing ? String(state.globalBar + 2) : 'آماده';
+  $('lblPhrase').textContent = `${state.barInPhrase + 1}/${state.rules.phraseLength}`;
+  $('lblActiveNotes').textContent = String(engine.getActiveCount());
+  $('lblLastRule').textContent = state.lastRuleTriggered;
+  $('chipPending').style.display = (state.pendingMacros || state.pendingRules) ? 'inline-flex' : 'none';
+  $('lblUndoCount').textContent = String(state.undoStack.length);
+  $('btnUndo').disabled = state.undoStack.length === 0;
+  $('lblLockSub').textContent = `seed: ${state.seed} · ${state.mutationCount} mut`;
+  renderVoiceStrip();
+}
+
+/* ---------- Live Note Path Canvas (Crimson / Sage / Ivory Palette) ---------- */
+function setupHiDPICanvas(canvas) {
+  const rect = canvas.parentElement.getBoundingClientRect();
+  const dpr = Math.min(2, window.devicePixelRatio || 1);
+  const w = Math.max(80, Math.floor(rect.width));
+  const h = Math.max(30, Math.floor(rect.height));
+  if (canvas.width !== Math.floor(w * dpr) || canvas.height !== Math.floor(h * dpr)) {
+    canvas.width = Math.floor(w * dpr);
+    canvas.height = Math.floor(h * dpr);
+  }
+  const ctx = canvas.getContext('2d');
+  ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+  return { ctx, w, h };
+}
+
+function drawLiveCanvas() {
+  const { ctx, w, h } = setupHiDPICanvas($('liveCanvas'));
+  ctx.clearRect(0, 0, w, h);
+
+  const pool = buildScalePitchPool(state.tuning, state.rules.rangeLow, state.rules.rangeHigh);
+  const lowM = state.rules.rangeLow - 1;
+  const highM = state.rules.rangeHigh + 1;
+  const yForMidi = m => h - 16 - ((m - lowM) / Math.max(1, highM - lowM)) * (h - 32);
+
+  // Microtonal guide lines
+  for (const p of pool) {
+    const y = yForMidi(p.exactMidi);
+    ctx.beginPath(); ctx.moveTo(0, y); ctx.lineTo(w, y);
+    if (p.role === 'ist') { ctx.strokeStyle = 'rgba(173,180,149,0.34)'; ctx.lineWidth = 1.2; }
+    else if (p.role === 'shahed') { ctx.strokeStyle = 'rgba(234,234,234,0.18)'; ctx.lineWidth = 0.9; }
+    else if (p.role === 'unstable') { ctx.strokeStyle = 'rgba(159,0,40,0.22)'; ctx.lineWidth = 0.8; }
+    else { ctx.strokeStyle = 'rgba(81,81,81,0.22)'; ctx.lineWidth = 0.6; }
+    ctx.stroke();
+  }
+
+  const splitX = w * 0.58;
+  ctx.save();
+  ctx.setLineDash([4, 4]);
+  ctx.strokeStyle = 'rgba(173,180,149,0.42)';
+  ctx.beginPath(); ctx.moveTo(splitX, 0); ctx.lineTo(splitX, h); ctx.stroke();
+  ctx.restore();
+
+  ctx.font = '700 10px sans-serif';
+  ctx.textAlign = 'right';
+  ctx.fillStyle = 'rgba(234,234,234,0.6)';
+  ctx.fillText(`جاری (${state.barInPhrase + 1}/${state.rules.phraseLength})`, splitX - 8, 14);
+  ctx.fillStyle = 'rgba(173,180,149,0.85)';
+  ctx.fillText('پیش‌رو (۱ میزان)', w - 8, 14);
+
+  const progress = state.playing ? Math.max(0, Math.min(1, (performance.now() - state.barStartMs) / Math.max(100, state.barDurationMs))) : 0;
+  const playX = progress * splitX;
+
+  const drawBar = (events, x0, xW, lookahead) => {
+    const byV = new Map();
+    for (const ev of events) {
+      if (!byV.has(ev.voice)) byV.set(ev.voice, []);
+      byV.get(ev.voice).push(ev);
+    }
+    byV.forEach((list, voice) => {
+      list.sort((a, b) => a.step - b.step);
+      if (!list.length) return;
+
+      ctx.beginPath();
+      list.forEach((ev, i) => {
+        const x = x0 + (ev.step / Math.max(1, ev.stepsPerBar)) * xW;
+        const y = yForMidi(ev.exactMidi);
+        if (i === 0) ctx.moveTo(x, y);
+        else {
+          const prev = list[i - 1];
+          const px = x0 + (prev.step / Math.max(1, prev.stepsPerBar)) * xW;
+          const py = yForMidi(prev.exactMidi);
+          const cx = (px + x) * 0.5;
+          ctx.bezierCurveTo(cx, py, cx, y, x, y);
+        }
+      });
+      if (lookahead) {
+        ctx.strokeStyle = voice === 0 ? 'rgba(173,180,149,0.62)' : 'rgba(173,180,149,0.24)';
+        ctx.lineWidth = voice === 0 ? 1.9 : 1.1;
+      } else {
+        ctx.strokeStyle = voice === 0 ? 'rgba(234,234,234,0.88)' : 'rgba(214,24,68,0.48)';
+        ctx.lineWidth = voice === 0 ? 2.4 : 1.3;
+      }
+      ctx.stroke();
+
+      list.forEach(ev => {
+        const x = x0 + (ev.step / Math.max(1, ev.stepsPerBar)) * xW;
+        const y = yForMidi(ev.exactMidi);
+        const r = (voice === 0 ? 4.2 : 3.0) + ev.velocity * 2.2;
+        const now = !lookahead && state.playing && progress >= ev.step / ev.stepsPerBar && progress <= (ev.step + ev.durSteps) / ev.stepsPerBar;
+
+        ctx.beginPath();
+        ctx.arc(x, y, now ? r + 3.2 : r, 0, Math.PI * 2);
+        if (lookahead) ctx.fillStyle = ev.role === 'ist' ? 'rgba(173,180,149,0.85)' : 'rgba(234,234,234,0.45)';
+        else if (ev.role === 'ist') ctx.fillStyle = now ? '#e3ebd0' : '#adb495';
+        else if (ev.role === 'unstable') ctx.fillStyle = now ? '#ff4f76' : '#d61844';
+        else ctx.fillStyle = now ? '#ffffff' : '#eaeaea';
+        ctx.fill();
+
+        if (now) {
+          ctx.beginPath();
+          ctx.arc(x, y, r + 9, 0, Math.PI * 2);
+          ctx.strokeStyle = ev.role === 'ist' ? 'rgba(173,180,149,0.55)' : 'rgba(214,24,68,0.6)';
+          ctx.lineWidth = 1.6;
+          ctx.stroke();
+        }
+      });
+    });
+  };
+
+  drawBar(state.currentBarEvents || [], 10, splitX - 20, false);
+  drawBar(state.nextBarEvents || [], splitX + 10, w - splitX - 20, true);
+
+  if (state.playing) {
+    const g = ctx.createLinearGradient(playX - 24, 0, playX, 0);
+    g.addColorStop(0, 'rgba(159,0,40,0)');
+    g.addColorStop(1, 'rgba(214,24,68,0.34)');
+    ctx.fillStyle = g;
+    ctx.fillRect(Math.max(0, playX - 24), 0, Math.min(24, playX), h);
+    ctx.strokeStyle = '#d61844';
+    ctx.lineWidth = 1.8;
+    ctx.beginPath(); ctx.moveTo(playX, 0); ctx.lineTo(playX, h); ctx.stroke();
+
+    $('lblActiveNotes').textContent = String(engine.getActiveCount());
+    renderVoiceStrip();
+  }
+
+  requestAnimationFrame(drawLiveCanvas);
+}
+
+function drawLockedCanvas() {
+  const { ctx, w, h } = setupHiDPICanvas($('lockedCanvas'));
+  ctx.clearRect(0, 0, w, h);
+
+  const phraseBars = state.locked && state.lockedPhrase
+    ? state.lockedPhrase
+    : Array.from({ length: state.rules.phraseLength }, (_, b) =>
+        generateBarEvents({
+          seed: state.seed, barInPhrase: b, phraseLength: state.rules.phraseLength,
+          tuning: state.tuning, rules: state.rules, macros: state.macros, mutationOffset: state.mutationOffset
+        })
+      );
+
+  const lowM = state.rules.rangeLow;
+  const highM = state.rules.rangeHigh;
+  const yForMidi = m => h - 5 - ((m - lowM) / Math.max(1, highM - lowM)) * (h - 10);
+  const totalBars = Math.max(1, phraseBars.length);
+
+  ctx.beginPath();
+  let started = false;
+  phraseBars.forEach((barEvs, bIdx) => {
+    barEvs.filter(e => e.voice === 0).sort((a, b) => a.step - b.step).forEach(ev => {
+      const x = ((bIdx + ev.step / Math.max(1, ev.stepsPerBar)) / totalBars) * (w - 8) + 4;
+      const y = yForMidi(ev.exactMidi);
+      if (!started) { ctx.moveTo(x, y); started = true; } else ctx.lineTo(x, y);
+    });
+  });
+  ctx.strokeStyle = state.locked ? '#adb495' : 'rgba(234,234,234,0.45)';
+  ctx.lineWidth = 1.6;
+  ctx.stroke();
+
+  for (let b = 1; b < totalBars; b++) {
+    const x = (b / totalBars) * (w - 8) + 4;
+    ctx.strokeStyle = 'rgba(234,234,234,0.12)';
+    ctx.beginPath(); ctx.moveTo(x, 2); ctx.lineTo(x, h - 2); ctx.stroke();
+  }
+}
+
+/* ---------- Automated Tests ---------- */
+function runContractTests() {
+  const testRules = cloneObj(state.rules);
+  const testMacros = cloneObj(state.macros);
+  const testTuning = cloneObj(state.tuning);
+  const testSeed = state.seed;
+  const runA = [], runB = [];
+  for (let b = 0; b < 16; b++) {
+    const args = { seed: testSeed, barInPhrase: b % testRules.phraseLength, phraseLength: testRules.phraseLength, tuning: testTuning, rules: testRules, macros: testMacros, mutationOffset: 0 };
+    runA.push(...generateBarEvents(args));
+    runB.push(...generateBarEvents(args));
+  }
+  const hA = hashEvents(runA), hB = hashEvents(runB);
+  const detPass = runA.length === runB.length && hA === hB;
+
+  $('cardTestDet').className = `test-card ${detPass ? 'pass' : 'fail'}`;
+  $('badgeTestDet').className = `badge ${detPass ? 'pass' : 'fail'}`;
+  $('badgeTestDet').textContent = detPass ? 'PASS' : 'FAIL';
+  $('msgTestDet').innerHTML = detPass
+    ? `رویدادها: <span class="mono">${runA.length}</span> · هش ۱: <span class="mono">${hA}</span> · هش ۲: <span class="mono">${hB}</span>`
+    : `عدم تطابق: ${hA} !== ${hB}`;
+
+  const simActive = new Map();
+  let noteOns = 0, noteOffs = 0, maxSim = 0;
+  const simMacros = cloneObj(state.macros);
+  const simRules = { ...cloneObj(state.rules), polyphony: 5 };
+  const flush = () => { for (const k of Array.from(simActive.keys())) { simActive.delete(k); noteOffs++; } };
+
+  for (let bar = 0; bar < 1000; bar++) {
+    if (bar % 17 === 0) {
+      simMacros.energy = (bar * 29) % 101;
+      simMacros.density = 30 + ((bar * 19) % 71);
+      simMacros.tension = (bar * 37) % 101;
+      simMacros.contour = CORE_CONTRACT.contours[bar % 4];
+    }
+    const evs = generateBarEvents({
+      seed: testSeed, barInPhrase: bar % simRules.phraseLength, phraseLength: simRules.phraseLength,
+      tuning: testTuning, rules: simRules, macros: simMacros, mutationOffset: Math.floor(bar / 16)
+    });
+    for (const ev of evs) {
+      const k = `v${ev.voice % CORE_CONTRACT.maxVoices}`;
+      if (simActive.has(k)) { simActive.delete(k); noteOffs++; }
+      simActive.set(k, ev.nearestMidi); noteOns++;
+      if (simActive.size > maxSim) maxSim = simActive.size;
+      if (simActive.has(k)) { simActive.delete(k); noteOffs++; }
+    }
+    if (bar % 100 === 99) flush();
+  }
+  flush();
+
+  const pass1000 = simActive.size === 0 && noteOns === noteOffs && maxSim <= CORE_CONTRACT.maxVoices;
+  $('cardTest1000').className = `test-card ${pass1000 ? 'pass' : 'fail'}`;
+  $('badgeTest1000').className = `badge ${pass1000 ? 'pass' : 'fail'}`;
+  $('badgeTest1000').textContent = pass1000 ? 'PASS' : 'FAIL';
+  $('msgTest1000').innerHTML = `Note On: <span class="mono">${noteOns}</span> · Note Off: <span class="mono">${noteOffs}</span> · اوج صدا: <span class="mono">${maxSim}/5</span> · نت آویزان: <span class="mono">${simActive.size}</span>`;
+
+  $('dotTestGlobal').className = `dot ${detPass && pass1000 ? 'sage' : 'live'}`;
+  showToast(detPass && pass1000 ? 'هر دو آزمون قرارداد پاس شدند.' : 'یک یا چند آزمون ناموفق بود.');
+}
+
+/* ---------- Events ---------- */
+function bindEvents() {
+  KNOB_CONFIGS.forEach(attachKnobPointer);
+
+  $('btnPlay').addEventListener('click', startPlayback);
+  $('btnStop').addEventListener('click', stopPlayback);
+  $('btnPanic').addEventListener('click', panicAllOff);
+
+  // Modals
+  $('btnOpenContract').addEventListener('click', () => $('modalContract').classList.add('open'));
+  $('btnOpenTests').addEventListener('click', () => $('modalTests').classList.add('open'));
+  document.querySelectorAll('[data-close]').forEach(btn => {
+    btn.addEventListener('click', () => $(btn.dataset.close).classList.remove('open'));
+  });
+  document.querySelectorAll('.modal-backdrop').forEach(bd => {
+    bd.addEventListener('click', e => { if (e.target === bd) bd.classList.remove('open'); });
+  });
+
+  document.querySelectorAll('#segContour button').forEach(btn => {
+    btn.addEventListener('click', () => stageMacro('contour', btn.dataset.contour));
+  });
+
+  $('btnLock').addEventListener('click', toggleLock);
+  $('btnMutate').addEventListener('click', () => applyMutation(false));
+  $('btnEvolve').addEventListener('click', () => {
+    state.evolve = !state.evolve;
+    $('btnEvolve').classList.toggle('active', state.evolve);
+    showToast(state.evolve ? 'تکامل خودکار فعال شد.' : 'تکامل خودکار خاموش شد.');
+  });
+  $('btnUndo').addEventListener('click', undoMutation);
+
+  $('inpSeed').addEventListener('change', e => {
+    const v = Math.max(1, Math.min(2147483647, Number(e.target.value) || 1));
+    state.seed = v; state.mutationOffset = 0; state.mutationCount = 0; e.target.value = v;
+    refreshLookaheadPreview(); updateStatusUI();
+  });
+  $('btnRandSeed').addEventListener('click', () => {
+    state.seed = Math.floor(1 + Math.random() * 999999);
+    state.mutationOffset = 0; state.mutationCount = 0; $('inpSeed').value = state.seed;
+    refreshLookaheadPreview(); updateStatusUI();
+  });
+
+  $('rngBpm').addEventListener('input', e => {
+    const v = Number(e.target.value);
+    $('valBpm').textContent = v;
+    stageRule('bpm', v);
+  });
+
+  $('selScale').addEventListener('change', e => {
+    const found = BUILTIN_TUNINGS.find(t => t.id === e.target.value);
+    if (found) { state.tuning = cloneObj(found); renderDegreeStrip(); refreshLookaheadPreview(); showToast(found.name); }
+  });
+
+  $('fileTuning').addEventListener('change', e => {
+    const file = e.target.files[0]; if (!file) return;
+    const reader = new FileReader();
+    reader.onload = () => {
+      try {
+        const data = JSON.parse(reader.result);
+        if (!Array.isArray(data.degrees) || !data.degrees.length) throw new Error('invalid');
+        state.tuning = {
+          id: 'custom-' + Date.now(),
+          name: data.name || 'کوک سفارشی',
+          rootMidi: Number(data.rootMidi) || 60,
+          baseFreqHz: Number(data.baseFreqHz) || 440,
+          degrees: data.degrees.map((d, idx) => ({
+            cents: Number(d.cents) || 0,
+            label: d.label || `درجه ${idx + 1}`,
+            role: ['ist', 'shahed', 'stable', 'unstable'].includes(d.role) ? d.role : (idx === 0 ? 'ist' : 'stable')
+          }))
+        };
+        const opt = document.createElement('option');
+        opt.value = state.tuning.id; opt.textContent = state.tuning.name;
+        $('selScale').appendChild(opt); $('selScale').value = state.tuning.id;
+        renderDegreeStrip(); refreshLookaheadPreview(); showToast(`بارگذاری شد: ${state.tuning.name}`);
+      } catch (_) { showToast('فرمت JSON کوک نامعتبر است.'); }
+    };
+    reader.readAsText(file); e.target.value = '';
+  });
+
+  $('btnExportTuning').addEventListener('click', () => {
+    const blob = new Blob([JSON.stringify({ name: state.tuning.name, rootMidi: state.tuning.rootMidi, baseFreqHz: state.tuning.baseFreqHz, degrees: state.tuning.degrees }, null, 2)], { type: 'application/json' });
+    const a = document.createElement('a');
+    a.href = URL.createObjectURL(blob); a.download = `tuning-${state.tuning.id || 'custom'}.json`;
+    a.click(); URL.revokeObjectURL(a.href);
+  });
+
+  $('selMeter').addEventListener('change', e => stageRule('meter', e.target.value));
+  $('selPhraseLen').addEventListener('change', e => stageRule('phraseLength', Number(e.target.value)));
+  $('rngPoly').addEventListener('input', e => {
+    const v = Number(e.target.value);
+    $('valPoly').textContent = v;
+    stageRule('polyphony', v); renderVoiceStrip();
+  });
+  $('rngRangeLow').addEventListener('input', e => {
+    let v = Number(e.target.value);
+    if (v >= getEffectiveRules().rangeHigh - 5) { v = getEffectiveRules().rangeHigh - 5; e.target.value = v; }
+    $('valRangeLow').textContent = midiToName(v); stageRule('rangeLow', v);
+  });
+  $('rngRangeHigh').addEventListener('input', e => {
+    let v = Number(e.target.value);
+    if (v <= getEffectiveRules().rangeLow + 5) { v = getEffectiveRules().rangeLow + 5; e.target.value = v; }
+    $('valRangeHigh').textContent = midiToName(v); stageRule('rangeHigh', v);
+  });
+  $('rngLeapLimit').addEventListener('input', e => {
+    const v = Number(e.target.value);
+    $('valLeapLimit').textContent = v; stageRule('leapLimit', v);
+  });
+  $('rngSilenceWeight').addEventListener('input', e => {
+    const v = Number(e.target.value);
+    $('valSilenceWeight').textContent = v; stageRule('silenceWeight', v);
+  });
+  $('chkReturnIst').addEventListener('change', e => stageRule('returnIst', e.target.checked));
+  $('chkCompensate').addEventListener('change', e => stageRule('compensateLeap', e.target.checked));
+  $('chkSilence').addEventListener('change', e => stageRule('silenceEnabled', e.target.checked));
+
+  $('selTimbre').addEventListener('change', e => (engine.timbre = e.target.value));
+  $('rngVol').addEventListener('input', e => {
+    const v = Number(e.target.value);
+    $('valVol').textContent = `${v}%`; engine.setVolume(v / 100);
+  });
+  $('chkInternalAudio').addEventListener('change', e => (engine.internalEnabled = e.target.checked));
+
+  const populateMidi = (outputs, msg) => {
+    const sel = $('selMidiOut');
+    const prev = sel.value;
+    sel.innerHTML = '<option value="">بدون خروجی MIDI</option>';
+    outputs.forEach(o => {
+      const opt = document.createElement('option');
+      opt.value = o.id; opt.textContent = o.name || o.id; sel.appendChild(opt);
+    });
+    if (prev && outputs.some(o => o.id === prev)) sel.value = prev;
+    $('valMidiStatus').textContent = msg;
+  };
+  $('btnMidiRefresh').addEventListener('click', () => engine.initMidi(populateMidi));
+  $('selMidiOut').addEventListener('change', e => engine.setMidiOutput(e.target.value));
+  $('selMicroMode').addEventListener('change', e => {
+    engine.allNotesOff(true); engine.microMode = e.target.value; engine.sendPitchBendRangeRPN(); renderVoiceStrip();
+  });
+  $('selBendRange').addEventListener('change', e => {
+    engine.bendRange = Number(e.target.value); engine.sendPitchBendRangeRPN();
+  });
+
+  $('btnRunTests').addEventListener('click', runContractTests);
+  window.addEventListener('resize', () => drawLockedCanvas());
+  engine.initMidi(populateMidi);
+}
+
+/* ---------- Init ---------- */
+renderScaleSelect();
+renderVoiceStrip();
+updateAllKnobs();
+refreshLookaheadPreview();
+updateStatusUI();
+bindEvents();
+requestAnimationFrame(drawLiveCanvas);
+</script>
+<script>
+const khBpm = v => { stageRule('bpm', v); document.getElementById('rngBpm').value = v; document.getElementById('valBpm').textContent = v; };
+KH.register({
+  id: 'companion', crossfade: 0.4, trim: 2, getBpm: () => state.rules.bpm, setBpm: khBpm,
+  ensureAudio: () => { engine.ensureAudio(); }, presetName: () => state.tuning.id,
+  transport(on, at) {
+    if (on && !state.playing) setTimeout(() => { if (KH.sync.playing && !state.playing) startPlayback(); }, engine.ctx ? Math.max(0, (at - engine.ctx.currentTime) * 1000) : 0);
+    if (!on && state.playing) stopPlayback();
+  },
+  align(at) { if (!state.playing || !engine.ctx) return; const bar = state.barDurationMs, line = performance.now() + (at - engine.ctx.currentTime) * 1000; state.nextAt = line + Math.round((state.nextAt - line) / bar) * bar; },
+  panic() {
+    panicAllOff();
+    if (engine.delayFeedback) { engine.delayFeedback.gain.value = 0; setTimeout(() => engine.delayFeedback.gain.value = 0.24, 900); }
+  },
+  getState: () => ({ seed: state.seed, repMut: state.repMut, mutationOffset: state.mutationOffset, rules: state.rules, macros: state.macros, tuning: state.tuning, timbre: engine.timbre }),
+  setState(p) {
+    const { timbre, ...rest } = p; if (!rest.tuning.degrees.length) return;
+    Object.assign(state, rest); engine.timbre = timbre; state.pendingRules = state.pendingMacros = null;
+    state.locked = false; state.lockedPhrase = null;
+    const ids = { rngBpm: 'bpm', selMeter: 'meter', selPhraseLen: 'phraseLength', rngPoly: 'polyphony', rngRangeLow: 'rangeLow', rngRangeHigh: 'rangeHigh', rngLeapLimit: 'leapLimit', rngSilenceWeight: 'silenceWeight' };
+    for (const [id, k] of Object.entries(ids)) document.getElementById(id).value = state.rules[k];
+    for (const [id, k] of Object.entries({ chkReturnIst: 'returnIst', chkCompensate: 'compensateLeap', chkSilence: 'silenceEnabled' })) document.getElementById(id).checked = state.rules[k];
+    for (const [id, k] of Object.entries({ valBpm: 'bpm', valPoly: 'polyphony', valLeapLimit: 'leapLimit', valSilenceWeight: 'silenceWeight' })) document.getElementById(id).textContent = state.rules[k];
+    document.getElementById('valRangeLow').textContent = midiToName(state.rules.rangeLow);
+    document.getElementById('valRangeHigh').textContent = midiToName(state.rules.rangeHigh);
+    document.getElementById('inpSeed').value = state.seed; document.getElementById('selTimbre').value = timbre;
+    document.getElementById('selScale').value = state.tuning.id;
+    renderDegreeStrip(); renderVoiceStrip(); updateAllKnobs(); refreshLookaheadPreview(); updateStatusUI(); KH.setBpm(state.rules.bpm);
+  }
+});
+document.getElementById('rngBpm').addEventListener('input', e => KH.setBpm(e.target.value));
+document.getElementById('btnPlay').addEventListener('click', () => KH.setPlaying(state.playing));
+document.getElementById('btnStop').addEventListener('click', () => KH.setPlaying(false));
+</script>
+<style id="kh-strip">body{padding-bottom:44px;box-sizing:border-box}.console{height:calc(100vh - 44px)!important;min-height:0}@media (max-width:1140px){.console{height:auto!important}}</style>
+<style id="kh-narrow">@media (max-width:640px){.console,.console *{min-width:0}.top-actions{flex-wrap:wrap;width:100%}.top-actions button{flex:1 1 90px}.top-actions,.top-actions~*,:has(>.top-actions){flex-wrap:wrap;height:auto}}</style>
+</body>
+</html>

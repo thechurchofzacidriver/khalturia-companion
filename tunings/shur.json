@@ -1,0 +1,14 @@
+{
+  "name": "دستگاه شور (D)",
+  "rootMidi": 62,
+  "baseFreqHz": 440,
+  "degrees": [
+    { "cents": 0, "label": "ر ایست", "role": "ist" },
+    { "cents": 150, "label": "می‌کرن", "role": "unstable" },
+    { "cents": 300, "label": "فا", "role": "stable" },
+    { "cents": 500, "label": "سل شاهد", "role": "shahed" },
+    { "cents": 650, "label": "لاکرن", "role": "unstable" },
+    { "cents": 800, "label": "سی‌بمل", "role": "stable" },
+    { "cents": 1000, "label": "دو", "role": "unstable" }
+  ]
+}
