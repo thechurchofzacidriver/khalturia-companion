@@ -2719,6 +2719,7 @@ requestAnimationFrame(drawLiveCanvas);
 const khBpm = v => { stageRule('bpm', v); document.getElementById('rngBpm').value = v; document.getElementById('valBpm').textContent = v; };
 KH.register({
   id: 'companion', crossfade: 0.4, trim: 2, getBpm: () => state.rules.bpm, setBpm: khBpm,
+  space: () => document.getElementById('btnPlay').click(),
   ensureAudio: () => { engine.ensureAudio(); }, presetName: () => state.tuning.id,
   transport(on, at) {
     if (on && !state.playing) setTimeout(() => { if (KH.sync.playing && !state.playing) startPlayback(); }, engine.ctx ? Math.max(0, (at - engine.ctx.currentTime) * 1000) : 0);

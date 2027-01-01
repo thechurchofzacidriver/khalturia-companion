@@ -213,6 +213,12 @@
     dock();
     window.addEventListener('keydown', e => { if (e.key === 'Escape') panic(); }, true);
     window.addEventListener('pointerdown', unmute, true); window.addEventListener('keydown', unmute, true);
+    if (app.space) { // Space = play / stop in every instrument; typing fields keep it
+      const typing = t => t && (t.isContentEditable || t.tagName === 'TEXTAREA' || t.tagName === 'SELECT' || (t.tagName === 'INPUT' && !/^(range|checkbox|radio|button|file)$/.test(t.type)));
+      const mine = e => e.code === 'Space' && !e.ctrlKey && !e.metaKey && !e.altKey && !typing(e.target);
+      window.addEventListener('keydown', e => { if (!mine(e)) return; e.preventDefault(); e.stopImmediatePropagation(); if (!e.repeat) app.space(); }, true);
+      window.addEventListener('keyup', e => { if (mine(e)) e.preventDefault(); }, true);
+    }
     if ('BroadcastChannel' in window) { bc = new BroadcastChannel('acidriver-clock'); bc.onmessage = onTab; }
     setInterval(pumpClock, 25); setInterval(() => { if (sync.playing) announce(); }, 1000);
     if (app.setState) {

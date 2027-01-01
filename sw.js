@@ -1,5 +1,5 @@
 'use strict';
-const PREFIX = 'companion-', CACHE = PREFIX + 'v1';
+const PREFIX = 'companion-', CACHE = PREFIX + 'v2';
 const FILES = ['./', 'index.html', 'guide.html', 'khalturia-core.js', 'manifest.json', 'icon.svg'];
 self.addEventListener('install', e => e.waitUntil(caches.open(CACHE).then(c => c.addAll(FILES)).then(() => self.skipWaiting())));
 // shared origin: delete only this instrument's old caches
